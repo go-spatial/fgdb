@@ -206,6 +206,22 @@ func organizePolygons(polys []*Geometry, method organizeMethod) *Geometry {
 			hasCurves = true
 		}
 	}
+	// The GEOS branch: rings of polygons made valid go to the end.
+	var appended []*Geometry
+	kept := polys[:0:0]
+	for _, p := range polys {
+		if parts := splitSelfTouching(p); parts != nil {
+			if method == methodOnlyCCW {
+				method = methodNormal
+			}
+			appended = append(appended, parts...)
+			continue
+		}
+		kept = append(kept, p)
+	}
+	if appended != nil {
+		polys = append(kept, appended...)
+	}
 	mixedUp := false
 	nCW := 0
 	idxCW := -1
@@ -403,6 +419,153 @@ func insideFromBoundary(this, other []Point, start Point) bool {
 				break
 			}
 			prev = pt
+		}
+	}
+	return false
+}
+
+// splitSelfTouching stands in for the GEOS branch of organizePolygons:
+// a polygon whose linear exterior ring repeats a vertex, and which GEOS
+// finds valid when self touching rings forming holes are allowed, is
+// replaced by MakeValid's result. Here the ring is cut at its repeated
+// vertices into loops; when the last loop (the one closing at the start
+// point) contains all the others and no two edges cross, the result is
+// that outer loop followed by the other loops (MakeValid's exterior ring
+// and holes). It returns nil when the polygon is left as is.
+func splitSelfTouching(p *Geometry) []*Geometry {
+	if len(p.Parts) != 1 || p.Parts[0].Type != GeomLineString {
+		return nil
+	}
+	pts := p.Parts[0].Points
+	n := len(pts)
+	if n < 7 {
+		return nil
+	}
+	type xy struct{ x, y float64 }
+	seen := make(map[xy]int, n)
+	repeated := false
+	for i := 0; i < n-1; i++ {
+		k := xy{pts[i].X, pts[i].Y}
+		if _, ok := seen[k]; ok {
+			repeated = true
+			break
+		}
+		seen[k] = i
+	}
+	if !repeated {
+		return nil
+	}
+	if pts[0].X != pts[n-1].X || pts[0].Y != pts[n-1].Y {
+		return nil
+	}
+	// Decompose into loops.
+	clear(seen)
+	var stack []Point
+	var loops [][]Point
+	for i, q := range pts {
+		k := xy{q.X, q.Y}
+		if i > 0 && len(stack) > 0 && stack[len(stack)-1].X == q.X && stack[len(stack)-1].Y == q.Y {
+			continue // consecutive duplicate
+		}
+		if pos, ok := seen[k]; ok {
+			loop := append(append([]Point(nil), stack[pos:]...), q)
+			loops = append(loops, loop)
+			for _, r := range stack[pos+1:] {
+				delete(seen, xy{r.X, r.Y})
+			}
+			stack = stack[:pos+1]
+			continue
+		}
+		seen[k] = len(stack)
+		stack = append(stack, q)
+	}
+	if len(loops) < 2 || len(stack) != 1 {
+		return nil
+	}
+	outer := loops[len(loops)-1]
+	if len(outer) < 4 || linearArea(outer, false) == 0 {
+		return nil
+	}
+	for _, l := range loops[:len(loops)-1] {
+		if len(l) < 4 || linearArea(l, false) == 0 || !loopInside(l, outer) {
+			return nil
+		}
+	}
+	if ringSelfCrosses(pts) {
+		return nil
+	}
+	out := make([]*Geometry, 0, len(loops))
+	mk := func(l []Point) *Geometry {
+		return &Geometry{Type: p.Type, HasZ: p.HasZ, HasM: p.HasM,
+			Parts: []*Geometry{{Type: GeomLineString, HasZ: p.HasZ, HasM: p.HasM, Points: l}}}
+	}
+	out = append(out, mk(outer))
+	for _, l := range loops[:len(loops)-1] {
+		out = append(out, mk(l))
+	}
+	return out
+}
+
+// loopInside reports whether loop l lies inside ring outer: its first
+// vertex or edge midpoint not on the boundary of outer must be inside.
+func loopInside(l, outer []Point) bool {
+	for i := 0; i < len(l); i++ {
+		q := l[i]
+		if !isPointOnRingBoundary(outer, q.X, q.Y) {
+			return isPointInRing(outer, q.X, q.Y)
+		}
+		if i+1 < len(l) {
+			mx, my := (q.X+l[i+1].X)/2, (q.Y+l[i+1].Y)/2
+			if !isPointOnRingBoundary(outer, mx, my) {
+				return isPointInRing(outer, mx, my)
+			}
+		}
+	}
+	return false
+}
+
+// ringSelfCrosses reports whether two edges of a ring cross or overlap
+// other than at shared vertices. Edges are swept by increasing minimum X.
+func ringSelfCrosses(pts []Point) bool {
+	type seg struct {
+		a, b       Point
+		minx, maxx float64
+	}
+	segs := make([]seg, 0, len(pts))
+	for i := 0; i+1 < len(pts); i++ {
+		a, b := pts[i], pts[i+1]
+		if a.X == b.X && a.Y == b.Y {
+			continue
+		}
+		segs = append(segs, seg{a, b, math.Min(a.X, b.X), math.Max(a.X, b.X)})
+	}
+	sort.Slice(segs, func(i, j int) bool { return segs[i].minx < segs[j].minx })
+	orient := func(p, q, r Point) float64 { return (q.X-p.X)*(r.Y-p.Y) - (q.Y-p.Y)*(r.X-p.X) }
+	same := func(p, q Point) bool { return p.X == q.X && p.Y == q.Y }
+	onSeg := func(p, q, r Point) bool { // r on segment pq, collinear assumed
+		return math.Min(p.X, q.X) <= r.X && r.X <= math.Max(p.X, q.X) &&
+			math.Min(p.Y, q.Y) <= r.Y && r.Y <= math.Max(p.Y, q.Y)
+	}
+	for i := range segs {
+		s := segs[i]
+		for j := i + 1; j < len(segs) && segs[j].minx <= s.maxx; j++ {
+			t := segs[j]
+			if math.Max(s.a.Y, s.b.Y) < math.Min(t.a.Y, t.b.Y) || math.Max(t.a.Y, t.b.Y) < math.Min(s.a.Y, s.b.Y) {
+				continue
+			}
+			d1, d2 := orient(s.a, s.b, t.a), orient(s.a, s.b, t.b)
+			d3, d4 := orient(t.a, t.b, s.a), orient(t.a, t.b, s.b)
+			if (d1 > 0 && d2 < 0 || d1 < 0 && d2 > 0) && (d3 > 0 && d4 < 0 || d3 < 0 && d4 > 0) {
+				return true // proper crossing
+			}
+			// Collinear overlap, or a vertex touching the interior of
+			// another edge, is invalid too.
+			check := func(d float64, p, q, r Point) bool {
+				return d == 0 && onSeg(p, q, r) && !same(r, p) && !same(r, q)
+			}
+			if check(d1, s.a, s.b, t.a) || check(d2, s.a, s.b, t.b) || check(d3, t.a, t.b, s.a) || check(d4, t.a, t.b, s.b) {
+				return true
+			}
 		}
 	}
 	return false

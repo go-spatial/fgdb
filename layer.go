@@ -356,6 +356,14 @@ func srsFromWKT(wkt string) *SRS {
 func authorityFromWKT(wkt string) (string, int) {
 	i := strings.LastIndex(wkt, "AUTHORITY[")
 	if i < 0 {
+		// The two systems found most often without an identifier.
+		switch {
+		case strings.HasPrefix(wkt, `GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]`) &&
+			len(wkt) == len(`GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]]`):
+			return "EPSG", 4326
+		case strings.HasPrefix(wkt, `PROJCS["WGS_1984_Web_Mercator_Auxiliary_Sphere"`):
+			return "EPSG", 3857
+		}
 		return "", 0
 	}
 	rest := wkt[i+len("AUTHORITY["):]
