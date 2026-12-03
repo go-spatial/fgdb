@@ -90,6 +90,8 @@ type Table struct {
 	spxOnce sync.Once
 	spx     *spatialIndex
 	spxErr  error
+	atxMu   sync.Mutex
+	atx     map[string]atxEntry
 }
 
 // RowCount returns the number of live rows (the feature count OGR
