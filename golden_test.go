@@ -33,6 +33,8 @@ type goldenLayer struct {
 	GeomField    string          `json:"geom_field"`
 	GeomNullable *bool           `json:"geom_nullable"`
 	Extent       []float64       `json:"extent"`
+	ExtentApprox bool            `json:"extent_approx"` // printed with 6 decimals
+	RealsReduced bool            `json:"reals_reduced"` // see ogrJSONDouble
 	SRSAuthority string          `json:"srs_authority"`
 	SRSCode      string          `json:"srs_code"`
 	Fields       []goldenField   `json:"fields"`
@@ -233,7 +235,7 @@ func ogrFieldType(f *Field) (typ, sub string) {
 	return "?", ""
 }
 
-func compareLayer(t *testing.T, tbl *Table, gl *goldenLayer, st *goldenStats) {
+func compareLayer(t reporter, tbl *Table, gl *goldenLayer, st *goldenStats) {
 	if tbl.RowCount() != gl.FeatureCount {
 		t.Errorf("count %d, want %d", tbl.RowCount(), gl.FeatureCount)
 	}
@@ -257,7 +259,9 @@ func compareLayer(t *testing.T, tbl *Table, gl *goldenLayer, st *goldenStats) {
 		ext, ok := tbl.Extent()
 		if len(gl.Extent) == 4 {
 			want := Envelope{gl.Extent[0], gl.Extent[1], gl.Extent[2], gl.Extent[3]}
-			if !ok || ext != want {
+			near := func(a, b float64) bool { return math.Abs(a-b) <= 1e-6 }
+			if !ok || (!gl.ExtentApprox && ext != want) || (gl.ExtentApprox && !(near(ext.MinX, want.MinX) &&
+				near(ext.MinY, want.MinY) && near(ext.MaxX, want.MaxX) && near(ext.MaxY, want.MaxY))) {
 				t.Errorf("extent %v (%v), want %v", ext, ok, want)
 			}
 		} else if ok {
@@ -334,7 +338,7 @@ func compareLayer(t *testing.T, tbl *Table, gl *goldenLayer, st *goldenStats) {
 				continue
 			}
 			raw, present := gf.Properties[name]
-			if d := compareValue(tbl, f, row.Values[i], raw, present); d != "" {
+			if d := compareValue(tbl, f, row.Values[i], raw, present, gl.RealsReduced); d != "" {
 				t.Errorf("fid %d field %s: %s", row.FID, name, d)
 			}
 		}
@@ -395,7 +399,34 @@ func ogrDateTime(v time.Time, f *Field, tbl *Table) string {
 	return s
 }
 
-func compareValue(tbl *Table, f *Field, v any, raw json.RawMessage, present bool) string {
+// ogrJSONDouble formats a double as GDAL's GeoJSON writer does with
+// SIGNIFICANT_FIGURES=17 (OGR_json_double_with_significant_figures_to_string
+// in ogr/ogrlibjsonutils.cpp): when the 17 digit form shows "999999" or
+// "000000" after the decimal point, 16, 15 or 14 digits are tried in turn.
+func ogrJSONDouble(x float64) string {
+	bad := func(s string) bool {
+		i := strings.IndexByte(s, '.')
+		return i >= 0 && (strings.Contains(s[i:], "999999") || strings.Contains(s[i:], "000000"))
+	}
+	s := strconv.FormatFloat(x, 'g', 17, 64)
+	if !bad(s) {
+		return s
+	}
+	for p := 16; p >= 14; p-- {
+		t := strconv.FormatFloat(x, 'g', p, 64)
+		if strings.IndexByte(t, '.') >= 0 && !bad(t) {
+			return t
+		}
+	}
+	return s
+}
+
+func parsesTo(s string, want float64) bool {
+	v, err := strconv.ParseFloat(s, 64)
+	return err == nil && v == want
+}
+
+func compareValue(tbl *Table, f *Field, v any, raw json.RawMessage, present, realsReduced bool) string {
 	if !present || string(raw) == "null" {
 		if v != nil {
 			return fmt.Sprintf("%v, want NULL", v)
@@ -418,7 +449,8 @@ func compareValue(tbl *Table, f *Field, v any, raw json.RawMessage, present bool
 		}
 	case float64:
 		want, err := strconv.ParseFloat(string(raw), 64)
-		if err != nil || !(x == want || math.IsNaN(x) && math.IsNaN(want)) {
+		if err != nil || !(x == want || math.IsNaN(x) && math.IsNaN(want) ||
+			realsReduced && parsesTo(ogrJSONDouble(x), want)) {
 			return fmt.Sprintf("%v, want %s", x, raw)
 		}
 	case string:
@@ -442,18 +474,36 @@ func compareValue(tbl *Table, f *Field, v any, raw json.RawMessage, present bool
 	return ""
 }
 
-func compareDomains(t *testing.T, db *DB, g *goldenFile) {
+func compareDomains(t reporter, db *DB, g *goldenFile) {
 	for name, raw := range g.Domains {
 		var w struct {
-			Description string            `json:"description"`
-			Type        string            `json:"type"`
-			CodedValues map[string]string `json:"codedValues"`
-			MinValue    json.Number       `json:"minValue"`
-			MaxValue    json.Number       `json:"maxValue"`
+			Description string                     `json:"description"`
+			Type        string                     `json:"type"`
+			CodedValues map[string]json.RawMessage `json:"codedValues"`
+			MinValue    json.Number                `json:"minValue"`
+			MaxValue    json.Number                `json:"maxValue"`
 		}
 		if err := json.Unmarshal(raw, &w); err != nil {
-			t.Fatal(err)
+			t.Fatalf("%v", err)
 		}
+		// ogrinfo -json splits codes containing '/' into nested objects,
+		// as it does names: join them back.
+		coded := map[string]string{}
+		var flatten func(prefix string, m map[string]json.RawMessage)
+		flatten = func(prefix string, m map[string]json.RawMessage) {
+			for k, v := range m {
+				var s string
+				if json.Unmarshal(v, &s) == nil {
+					coded[prefix+k] = s
+					continue
+				}
+				var sub map[string]json.RawMessage
+				if json.Unmarshal(v, &sub) == nil {
+					flatten(prefix+k+"/", sub)
+				}
+			}
+		}
+		flatten("", w.CodedValues)
 		if w.Type == "" {
 			// ogrinfo -json splits names containing '/' into nested
 			// objects; such names cannot be compared.
@@ -469,24 +519,32 @@ func compareDomains(t *testing.T, db *DB, g *goldenFile) {
 		}
 		switch w.Type {
 		case "coded":
-			if d.Type != DomainCoded || len(d.Coded) != len(w.CodedValues) {
-				t.Errorf("domain %s: %d coded values, want %d", name, len(d.Coded), len(w.CodedValues))
+			if d.Type != DomainCoded || len(d.Coded) != len(coded) {
+				t.Errorf("domain %s: %d coded values, want %d", name, len(d.Coded), len(coded))
 				continue
 			}
 			for _, cv := range d.Coded {
-				if w.CodedValues[cv.Code] != cv.Name {
-					t.Errorf("domain %s: code %s = %q, want %q", name, cv.Code, cv.Name, w.CodedValues[cv.Code])
+				if coded[cv.Code] != cv.Name {
+					t.Errorf("domain %s: code %s = %q, want %q", name, cv.Code, cv.Name, coded[cv.Code])
 				}
 			}
 		case "range":
-			if d.Type != DomainRange || fmt.Sprint(d.Min) != w.MinValue.String() || fmt.Sprint(d.Max) != w.MaxValue.String() {
+			same := func(v any, n json.Number) bool {
+				if fmt.Sprint(v) == n.String() {
+					return true
+				}
+				a, err1 := strconv.ParseFloat(fmt.Sprint(v), 64)
+				b, err2 := n.Float64()
+				return err1 == nil && err2 == nil && a == b
+			}
+			if d.Type != DomainRange || !same(d.Min, w.MinValue) || !same(d.Max, w.MaxValue) {
 				t.Errorf("domain %s: range %v..%v, want %s..%s", name, d.Min, d.Max, w.MinValue, w.MaxValue)
 			}
 		}
 	}
 }
 
-func compareRelationships(t *testing.T, db *DB, g *goldenFile) {
+func compareRelationships(t reporter, db *DB, g *goldenFile) {
 	got := map[string]*Relationship{}
 	for _, r := range db.Relationships() {
 		got[r.Name] = r
@@ -515,7 +573,7 @@ func compareRelationships(t *testing.T, db *DB, g *goldenFile) {
 			BackwardPathLabel       string   `json:"backward_path_label"`
 		}
 		if err := json.Unmarshal(raw, &w); err != nil {
-			t.Fatal(err)
+			t.Fatalf("%v", err)
 		}
 		typ := "Association"
 		if r.Composite {
@@ -531,4 +589,12 @@ func compareRelationships(t *testing.T, db *DB, g *goldenFile) {
 			t.Errorf("relationship %s:\n got %+v\nwant %s", name, *r, raw)
 		}
 	}
+}
+
+// reporter is the part of testing.TB the comparisons use, so that the
+// local sample comparison can count differences instead of printing them.
+type reporter interface {
+	Errorf(format string, args ...any)
+	Fatalf(format string, args ...any)
+	Name() string
 }
