@@ -215,8 +215,11 @@ func closeEnough(a, b float64) bool {
 		return true
 	}
 	d := math.Abs(a - b)
-	return d <= 1e-9*math.Max(math.Abs(a), math.Abs(b)) || d < 1e-12
+	return d <= 1e-9*math.Max(math.Abs(a), math.Abs(b)) || d < closeEnoughTol
 }
+
+// closeEnoughTol is the absolute tolerance of closeEnough.
+var closeEnoughTol = 1e-12
 
 // compareGeom returns "" when g matches want, else a description of the
 // first difference.

@@ -449,18 +449,26 @@ func (db *DB) IsV9() bool { return db.v9 }
 
 // Tables lists the tables OGR lists by default: those of the item
 // catalog in its order, then the other non private tables by name.
+// Tables stored with the Compressed Data Format, which this package
+// cannot read, are left out as OGR leaves them out.
 func (db *DB) Tables() []TableInfo {
 	out := make([]TableInfo, 0, len(db.layers))
 	for _, l := range db.layers {
-		out = append(out, *l)
+		if !l.Compressed {
+			out = append(out, *l)
+		}
 	}
 	return out
 }
 
 // AllTables lists every table, private ones included (as OGR does with
-// LIST_ALL_TABLES=YES).
+// LIST_ALL_TABLES=YES), and compressed ones (marked Compressed; Table
+// returns an error wrapping ErrUnsupported for them).
 func (db *DB) AllTables() []TableInfo {
-	out := db.Tables()
+	out := make([]TableInfo, 0, len(db.layers)+len(db.hidden))
+	for _, l := range db.layers {
+		out = append(out, *l)
+	}
 	for _, l := range db.hidden {
 		out = append(out, *l)
 	}
