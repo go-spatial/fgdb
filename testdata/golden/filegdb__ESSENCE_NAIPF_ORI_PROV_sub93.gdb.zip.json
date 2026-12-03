@@ -1,0 +1,1138 @@
+{
+ "gdal": "GDAL 3.13.3 \"Iowa City\", released 2026/08/13",
+ "fixture": "filegdb/ESSENCE_NAIPF_ORI_PROV_sub93.gdb.zip",
+ "layers": [
+  {
+   "name": "DDE_ESSEN_NAIPF_ORI_VUE",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "fields": [
+    {
+     "name": "GEOCODE",
+     "type": "String",
+     "width": 21,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ETAGE",
+     "type": "String",
+     "width": 3,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ESSENCE",
+     "type": "String",
+     "width": 2,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "PRCNT",
+     "type": "String",
+     "width": 1,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "RANG",
+     "type": "String",
+     "width": 1,
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "ESSENCE": "EN",
+      "ETAGE": "SUP",
+      "GEOCODE": "-673985,22+745574,77",
+      "PRCNT": "0",
+      "RANG": "1"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "ESSENCE": "EN",
+      "ETAGE": "SUP",
+      "GEOCODE": "-681565,21+753931,90",
+      "PRCNT": "0",
+      "RANG": "1"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "ESSENCE": "EN",
+      "ETAGE": "SUP",
+      "GEOCODE": "-674458,41+750561,77",
+      "PRCNT": "0",
+      "RANG": "1"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "ESSENCE": "EN",
+      "ETAGE": "SUP",
+      "GEOCODE": "-679787,89+752203,06",
+      "PRCNT": "0",
+      "RANG": "1"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "ESSENCE": "EN",
+      "ETAGE": "SUP",
+      "GEOCODE": "-674283,51+744852,07",
+      "PRCNT": "0",
+      "RANG": "1"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_DBTune",
+   "feature_count": 14,
+   "fid_column": "",
+   "fields": [
+    {
+     "name": "Keyword",
+     "type": "String",
+     "width": 32,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ParameterName",
+     "type": "String",
+     "width": 32,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ConfigString",
+     "type": "String",
+     "width": 2048,
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "ConfigString": "The default datafile configuration.",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "ConfigString": "UTF8",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "CHARACTER_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "ConfigString": "Compressed",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "GEOMETRY_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "ConfigString": "Inline",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "GEOMETRY_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "ConfigString": "Outofline",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "BLOB_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "ConfigString": "1TB",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "MAX_FILE_SIZE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "ConfigString": "The UTF16 text format configuration.",
+      "Keyword": "TEXT_UTF16",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "ConfigString": "UTF16",
+      "Keyword": "TEXT_UTF16",
+      "ParameterName": "CHARACTER_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "ConfigString": "The 4GB maximum datafile size configuration.",
+      "Keyword": "MAX_FILE_SIZE_4GB",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "ConfigString": "4GB",
+      "Keyword": "MAX_FILE_SIZE_4GB",
+      "ParameterName": "MAX_FILE_SIZE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "ConfigString": "The 256TB maximum datafile size configuration.",
+      "Keyword": "MAX_FILE_SIZE_256TB",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "ConfigString": "256TB",
+      "Keyword": "MAX_FILE_SIZE_256TB",
+      "ParameterName": "MAX_FILE_SIZE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "ConfigString": "The Uncompressed Geometry configuration.",
+      "Keyword": "GEOMETRY_UNCOMPRESSED",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "ConfigString": "Uncompressed",
+      "Keyword": "GEOMETRY_UNCOMPRESSED",
+      "ParameterName": "GEOMETRY_FORMAT"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_DefaultValues",
+   "feature_count": 0,
+   "fid_column": "",
+   "fields": [
+    {
+     "name": "ClassID",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FieldName",
+     "type": "String",
+     "width": 64,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Subtype",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DefaultNumber",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DefaultString",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": []
+  },
+  {
+   "name": "GDB_FeatureClasses",
+   "feature_count": 0,
+   "fid_column": "",
+   "fields": [
+    {
+     "name": "ObjectClassID",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FeatureType",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "GeometryType",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ShapeField",
+     "type": "String",
+     "width": 64,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "GeomNetworkID",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "GraphID",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": []
+  },
+  {
+   "name": "GDB_FeatureDataset",
+   "feature_count": 0,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "DatabaseName",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Owner",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SRID",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": []
+  },
+  {
+   "name": "GDB_FieldInfo",
+   "feature_count": 1,
+   "fid_column": "",
+   "fields": [
+    {
+     "name": "ClassID",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FieldName",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "AliasName",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ModelName",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DefaultDomainName",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DefaultValueString",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DefaultValueNumber",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "IsRequired",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "IsSubtypeFixed",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "IsEditable",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 2,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 2,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_ObjectClasses",
+   "feature_count": 1,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "DatabaseName",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Owner",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "AliasName",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ModelName",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "CLSID",
+     "type": "String",
+     "width": 38,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "EXTCLSID",
+     "type": "String",
+     "width": 38,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "EXTPROPS",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SubtypeField",
+     "type": "String",
+     "width": 64,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DatasetID",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 2,
+     "p": {
+      "AliasName": null,
+      "CLSID": "{7A566981-C114-11D2-8A28-006097AFF44E}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "DDE_ESSEN_NAIPF_ORI_VUE",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_Release",
+   "feature_count": 1,
+   "fid_column": "",
+   "fields": [
+    {
+     "name": "Major",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Minor",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Bugfix",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "Bugfix": 0,
+      "Major": 2,
+      "Minor": 3
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_SpatialRefs",
+   "feature_count": 0,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "SRTEXT",
+     "type": "String",
+     "width": 2048,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseX",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseY",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "XYUnits",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseZ",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ZUnits",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseM",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "MUnits",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "XYTolerance",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ZTolerance",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "MTolerance",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": []
+  },
+  {
+   "name": "GDB_Subtypes",
+   "feature_count": 0,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "ClassID",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SubtypeCode",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SubtypeName",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": []
+  },
+  {
+   "name": "GDB_SystemCatalog",
+   "feature_count": 38,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FileFormat",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DatasetGUID",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "DatasetGUID": "{2E816930-2730-0481-2047-6E7CA2266DA6}",
+      "FileFormat": 0,
+      "Name": "GDB_SystemCatalog"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "DatasetGUID": "{2DA20674-8749-098A-3F4E-B5EBCBD9F9A5}",
+      "FileFormat": 0,
+      "Name": "GDB_DBTune"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "DatasetGUID": "{E18C0756-F17C-0566-247E-89A62F1E2000}",
+      "FileFormat": 0,
+      "Name": "GDB_SpatialRefs"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "DatasetGUID": "{2C2F6450-002D-0DAD-0266-4DEB5005C284}",
+      "FileFormat": 0,
+      "Name": "GDB_Release"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "DatasetGUID": "{0D7D1E97-8E81-0637-0E61-86D4DCAA2115}",
+      "FileFormat": 0,
+      "Name": "GDB_FeatureDataset"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "DatasetGUID": "{E94A9707-DD2D-07B7-06D9-C9BE4193EE74}",
+      "FileFormat": 0,
+      "Name": "GDB_ObjectClasses"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "DatasetGUID": "{B4B4A8E5-60F9-00CF-2A57-EC70FCB07BBF}",
+      "FileFormat": 0,
+      "Name": "GDB_FeatureClasses"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "DatasetGUID": "{2B88522C-F9C1-06B4-25FB-1C55DE9FB4C7}",
+      "FileFormat": 0,
+      "Name": "GDB_FieldInfo"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "DatasetGUID": "{1567A7F8-E39B-0DB8-072B-385B83A03FD4}",
+      "FileFormat": 2,
+      "Name": "GDB_RelClasses"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "DatasetGUID": "{EB33D78C-6F95-0962-3D29-212FE0648ECB}",
+      "FileFormat": 2,
+      "Name": "GDB_GeomNetworks"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "DatasetGUID": "{602952D9-C137-0E60-1465-9D405B861807}",
+      "FileFormat": 2,
+      "Name": "GDB_Networks"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "DatasetGUID": "{65BC6056-DF50-0A4D-16AC-B3200EF667A3}",
+      "FileFormat": 2,
+      "Name": "GDB_NetClasses"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "DatasetGUID": "{C6E71EB0-32E0-09C3-3C29-592BE78D414D}",
+      "FileFormat": 2,
+      "Name": "GDB_NetWeights"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "DatasetGUID": "{619C6211-4794-0C9F-0F5C-7F88FEA7FC86}",
+      "FileFormat": 2,
+      "Name": "GDB_NetWeightAsocs"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 15,
+     "p": {
+      "DatasetGUID": "{88F5E50A-7FB8-0A95-3FCF-D1BB6D03EA49}",
+      "FileFormat": 2,
+      "Name": "GDB_ValidRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 16,
+     "p": {
+      "DatasetGUID": "{55AA8673-2413-03A6-0FAD-E1061C30E06A}",
+      "FileFormat": 2,
+      "Name": "GDB_AttrRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 17,
+     "p": {
+      "DatasetGUID": "{EF4DA4F1-9384-0C35-290E-289EF08B39C9}",
+      "FileFormat": 2,
+      "Name": "GDB_RelRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 18,
+     "p": {
+      "DatasetGUID": "{8B765D5A-9E82-01AA-2D49-04E43F92856A}",
+      "FileFormat": 2,
+      "Name": "GDB_EdgeConnRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 19,
+     "p": {
+      "DatasetGUID": "{EF1F4CC0-A612-0CE8-292F-8E58B01A4D3F}",
+      "FileFormat": 2,
+      "Name": "GDB_JnConnRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 20,
+     "p": {
+      "DatasetGUID": "{01AF508F-032C-048B-24E1-D0436D13465A}",
+      "FileFormat": 2,
+      "Name": "GDB_Topologies"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 21,
+     "p": {
+      "DatasetGUID": "{D68D6061-D933-0EFB-1210-C69D6219659F}",
+      "FileFormat": 2,
+      "Name": "GDB_TopoRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 22,
+     "p": {
+      "DatasetGUID": "{09648AD1-FA7B-058E-131C-4EB662C4CB01}",
+      "FileFormat": 2,
+      "Name": "GDB_TopoClasses"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 23,
+     "p": {
+      "DatasetGUID": "{BD5FCEAA-7960-0CCB-1A6B-A81B70AEDDC8}",
+      "FileFormat": 0,
+      "Name": "GDB_DefaultValues"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 24,
+     "p": {
+      "DatasetGUID": "{B669A25A-04BD-0BD7-1833-160CBBEAA169}",
+      "FileFormat": 0,
+      "Name": "GDB_Subtypes"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 25,
+     "p": {
+      "DatasetGUID": "{5B8CB6F9-6905-06D8-3E60-EE53EB2C107C}",
+      "FileFormat": 2,
+      "Name": "GDB_Domains"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 26,
+     "p": {
+      "DatasetGUID": "{089E754D-D500-0975-14A4-2EF7ACA25B1B}",
+      "FileFormat": 2,
+      "Name": "GDB_RangeDomains"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 27,
+     "p": {
+      "DatasetGUID": "{2A14977D-3019-04D5-2569-B85D6ECC243D}",
+      "FileFormat": 2,
+      "Name": "GDB_CodedDomains"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 28,
+     "p": {
+      "DatasetGUID": "{A5D940DB-61F4-08D2-07D2-8F160AFAE908}",
+      "FileFormat": 0,
+      "Name": "GDB_UserMetadata"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 29,
+     "p": {
+      "DatasetGUID": "{34D49292-0468-0C35-350C-9A44BB7B6682}",
+      "FileFormat": 2,
+      "Name": "GDB_Extensions"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 30,
+     "p": {
+      "DatasetGUID": "{F016FDFA-DCBA-04A7-35FC-43B019AAC64E}",
+      "FileFormat": 2,
+      "Name": "GDB_AnnoSymbols"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 31,
+     "p": {
+      "DatasetGUID": "{DDB7DE44-6E7E-0CF5-3727-8B3140A1E689}",
+      "FileFormat": 2,
+      "Name": "GDB_Replicas"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 32,
+     "p": {
+      "DatasetGUID": "{84C581B4-5B8E-080C-1FA4-48AD9858ABD8}",
+      "FileFormat": 2,
+      "Name": "GDB_ReplicasEx"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 33,
+     "p": {
+      "DatasetGUID": "{05188B4D-4B87-0043-1E18-7222FC985DA9}",
+      "FileFormat": 2,
+      "Name": "GDB_ReplicaDatasets"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 34,
+     "p": {
+      "DatasetGUID": "{D82BF99A-9B80-07C2-1F35-734B9C3F69F1}",
+      "FileFormat": 2,
+      "Name": "GDB_Toolboxes"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 35,
+     "p": {
+      "DatasetGUID": "{0DA18E91-1510-0222-313F-2F431D8ACAFD}",
+      "FileFormat": 2,
+      "Name": "GDB_RasterCatalogs"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 36,
+     "p": {
+      "DatasetGUID": "{FB0C96DE-57F7-0E3D-382A-B28D28F5FF61}",
+      "FileFormat": 2,
+      "Name": "GDB_ExtensionDatasets"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 37,
+     "p": {
+      "DatasetGUID": "{C284B424-B7C7-06EE-142A-7EBC1E4FF7B7}",
+      "FileFormat": 2,
+      "Name": "GDB_ReplicaLog"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 39,
+     "p": {
+      "DatasetGUID": "{08597E7F-3C2B-0378-0563-299D3307BAB8}",
+      "FileFormat": 0,
+      "Name": "DDE_ESSEN_NAIPF_ORI_VUE"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_UserMetadata",
+   "feature_count": 2,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "DatabaseName",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Owner",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DatasetType",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Xml",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 5,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 10,
+      "Name": "DDE_ESSEN_NAIPF_ORI_VUE",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?\u003e\r\n\u003cmetadata xml:lang=\"fr\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20140930\u003c/CreaDate\u003e\u003cCreaTime\u003e14394200\u003c/CreaTime\u003e\u003cSyncOnce\u003eFALSE\u003c/SyncOnce\u003e\u003cSyncDate\u003e20140502\u003c/SyncDate\u003e\u003cSyncTime\u003e14385700\u003c/SyncTime\u003e\u003cModDate\u003e20140502\u003c/ModDate\u003e\u003cModTime\u003e14385700\u003c/ModTime\u003e\u003cDataProperties\u003e\u003clineage\u003e\u003cProcess ToolSource=\"E:\\Program Files (x86)\\ArcGIS\\ArcToolbox\\Toolboxes\\Conversion Tools.tbx\\TableToTable\" Date=\"20140502\" Time=\"154454\"\u003eTableToTable E:\\TEMP\\APG\\3919454\\03b3fafe-303e-42cd-b1c1-055f3a014288.gdb\\DDE_ESSEN_NAIPF_ORI_VUE \"\\\\Vulcain\\RAIECHP\\Travail\\Dif\\MERJE2\\Catalogue du systeme DDE\\Couches de données\\Composante écoforestière\\ESSENCE NAIPF (ORI)\\FGDB.CCL\\ESSENCE_NAIPF_ORI_PROV\\ESSENCE_NAIPF_ORI_PROV.gdb\" DDE_ESSEN_NAIPF_ORI_VUE # \"GEOCODE 'GEOCODE' true true false 21 Text 0 0 ,First,#,E:\\Documents and Settings\\ADL-APGP-XAI\\Local Settings\\Temp\\tmpAPG_cc041cfe-4fc7-4118-9f53-1993eb29f3bc.sde\\DDE.DDE_ESSEN_NAIPF_ORI_VUE,GEOCODE,-1,-1;ETAGE 'ETAGE' true true false 3 Text 0 0 ,First,#,E:\\Documents and Settings\\ADL-APGP-XAI\\Local Settings\\Temp\\tmpAPG_cc041cfe-4fc7-4118-9f53-1993eb29f3bc.sde\\DDE.DDE_ESSEN_NAIPF_ORI_VUE,ETAGE,-1,-1;ESSENCE 'ESSENCE' true true false 2 Text 0 0 ,First,#,E:\\Documents and Settings\\ADL-APGP-XAI\\Local Settings\\Temp\\tmpAPG_cc041cfe-4fc7-4118-9f53-1993eb29f3bc.sde\\DDE.DDE_ESSEN_NAIPF_ORI_VUE,ESSENCE,-1,-1;PRCNT 'PRCNT' true true false 1 Text 0 0 ,First,#,E:\\Documents and Settings\\ADL-APGP-XAI\\Local Settings\\Temp\\tmpAPG_cc041cfe-4fc7-4118-9f53-1993eb29f3bc.sde\\DDE.DDE_ESSEN_NAIPF_ORI_VUE,PRCNT,-1,-1;RANG 'RANG' true true false 1 Text 0 0 ,First,#,E:\\Documents and Settings\\ADL-APGP-XAI\\Local Settings\\Temp\\tmpAPG_cc041cfe-4fc7-4118-9f53-1993eb29f3bc.sde\\DDE.DDE_ESSEN_NAIPF_ORI_VUE,RANG,-1,-1\" # \"\\\\Vulcain\\RAIECHP\\Travail\\Dif\\MERJE2\\Catalogue du systeme DDE\\Couches de données\\Composante écoforestière\\ESSENCE NAIPF (ORI)\\FGDB.CCL\\ESSENCE_NAIPF_ORI_PROV\\ESSENCE_NAIPF_ORI_PROV.gdb\\DDE_ESSEN_NAIPF_ORI_VUE\"\u003c/Process\u003e\u003c/lineage\u003e\u003citemProps\u003e\u003citemLocation\u003e\u003clinkage Sync=\"TRUE\"\u003efile://\\\\210932PT\\O\\FormatSFichiers\\v93\\ESSENCE_NAIPF_ORI_PROV.gdb\u003c/linkage\u003e\u003cprotocol Sync=\"TRUE\"\u003eLocal Area Network\u003c/protocol\u003e\u003c/itemLocation\u003e\u003c/itemProps\u003e\u003c/DataProperties\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cArcGISstyle\u003eINSPIRE Metadata Directive\u003c/ArcGISstyle\u003e\u003c/Esri\u003e\u003cidinfo\u003e\u003cnative Sync=\"TRUE\"\u003eMicrosoft Windows 2000 Version 5.2 (Build 3790) Service Pack 2; ESRI ArcCatalog 9.3.1.1850\u003c/native\u003e\u003cdescript\u003e\u003clangdata Sync=\"TRUE\"\u003efr\u003c/langdata\u003e\u003cabstract\u003eREQUIRED: A brief narrative summary of the data set.\u003c/abstract\u003e\u003cpurpose\u003eREQUIRED: A summary of the intentions with which the data set was developed.\u003c/purpose\u003e\u003c/descript\u003e\u003ccitation\u003e\u003cciteinfo\u003e\u003corigin\u003eREQUIRED: The name of an organization or individual that developed the data set.\u003c/origin\u003e\u003cpubdate\u003eREQUIRED: The date when the data set is published or otherwise made available for release.\u003c/pubdate\u003e\u003ctitle Sync=\"TRUE\"\u003eDDE_ESSEN_NAIPF_ORI_VUE\u003c/title\u003e\u003cftname Sync=\"TRUE\"\u003eDDE_ESSEN_NAIPF_ORI_VUE\u003c/ftname\u003e\u003cgeoform Sync=\"TRUE\"\u003etabular digital data\u003c/geoform\u003e\u003conlink Sync=\"TRUE\"\u003e\\\\Vulcain\\RAIECHP\\Travail\\Dif\\MERJE2\\Catalogue du systeme DDE\\Couches de données\\Composante écoforestière\\ESSENCE NAIPF (ORI)\\FGDB.CCL\\ESSENCE_NAIPF_ORI_PROV\\ESSENCE_NAIPF_ORI_PROV.gdb\u003c/onlink\u003e\u003c/citeinfo\u003e\u003c/citation\u003e\u003ctimeperd\u003e\u003ccurrent\u003eREQUIRED: The basis on which the time period of content information is determined.\u003c/current\u003e\u003ctimeinfo\u003e\u003csngdate\u003e\u003ccaldate\u003eREQUIRED: The year (and optionally month, or month and day) for which the data set corresponds to the ground.\u003c/caldate\u003e\u003c/sngdate\u003e\u003c/timeinfo\u003e\u003c/timeperd\u003e\u003cstatus\u003e\u003cprogress\u003eREQUIRED: The state of the data set.\u003c/progress\u003e\u003cupdate\u003eREQUIRED: The frequency with which changes and additions are made to the data set after the initial data set is completed.\u003c/update\u003e\u003c/status\u003e\u003cspdom\u003e\u003cbounding\u003e\u003cwestbc Sync=\"TRUE\"\u003eREQUIRED: Western-most coordinate of the limit of coverage expressed in longitude.\u003c/westbc\u003e\u003ceastbc Sync=\"TRUE\"\u003eREQUIRED: Eastern-most coordinate of the limit of coverage expressed in longitude.\u003c/eastbc\u003e\u003cnorthbc Sync=\"TRUE\"\u003eREQUIRED: Northern-most coordinate of the limit of coverage expressed in latitude.\u003c/northbc\u003e\u003csouthbc Sync=\"TRUE\"\u003eREQUIRED: Southern-most coordinate of the limit of coverage expressed in latitude.\u003c/southbc\u003e\u003c/bounding\u003e\u003c/spdom\u003e\u003ckeywords\u003e\u003ctheme\u003e\u003cthemekt\u003eREQUIRED: Reference to a formally registered thesaurus or a similar authoritative source of theme keywords.\u003c/themekt\u003e\u003cthemekey\u003eREQUIRED: Common-use word or phrase used to describe the subject of the data set.\u003c/themekey\u003e\u003c/theme\u003e\u003c/keywords\u003e\u003caccconst\u003eREQUIRED: Restrictions and legal prerequisites for accessing the data set.\u003c/accconst\u003e\u003cuseconst\u003eREQUIRED: Restrictions and legal prerequisites for using the data set after access is granted.\u003c/useconst\u003e\u003cnatvform Sync=\"TRUE\"\u003eTable de géodatabase fichier\u003c/natvform\u003e\u003c/idinfo\u003e\u003cdataIdInfo\u003e\u003cenvirDesc Sync=\"TRUE\"\u003eMicrosoft Windows 2000 Version 5.2 (Build 3790) Service Pack 2; ESRI ArcCatalog 9.3.1.1850\u003c/envirDesc\u003e\u003cdataLang\u003e\u003clanguageCode Sync=\"TRUE\" value=\"fr\"\u003e\u003c/languageCode\u003e\u003c/dataLang\u003e\u003cidCitation\u003e\u003cresTitle Sync=\"TRUE\"\u003eDDE_ESSEN_NAIPF_ORI_VUE\u003c/resTitle\u003e\u003c/idCitation\u003e\u003c/dataIdInfo\u003e\u003cmetainfo\u003e\u003clangmeta Sync=\"TRUE\"\u003efr\u003c/langmeta\u003e\u003cmetstdn Sync=\"TRUE\"\u003eFGDC Content Standards for Digital Geospatial Metadata\u003c/metstdn\u003e\u003cmetstdv Sync=\"TRUE\"\u003eFGDC-STD-001-1998\u003c/metstdv\u003e\u003cmettc Sync=\"TRUE\"\u003elocal time\u003c/mettc\u003e\u003cmetextns\u003e\u003conlink Sync=\"TRUE\"\u003ehttp://www.esri.com/metadata/esriprof80.html\u003c/onlink\u003e\u003cmetprof Sync=\"TRUE\"\u003eESRI Metadata Profile\u003c/metprof\u003e\u003c/metextns\u003e\u003cmetc\u003e\u003ccntinfo\u003e\u003ccntorgp\u003e\u003ccntper\u003eREQUIRED: The person responsible for the metadata information.\u003c/cntper\u003e\u003ccntorg\u003eREQUIRED: The organization responsible for the metadata information.\u003c/cntorg\u003e\u003c/cntorgp\u003e\u003ccntaddr\u003e\u003caddrtype\u003eREQUIRED: The mailing and/or physical address for the organization or individual.\u003c/addrtype\u003e\u003ccity\u003eREQUIRED: The city of the address.\u003c/city\u003e\u003cstate\u003eREQUIRED: The state or province of the address.\u003c/state\u003e\u003cpostal\u003eREQUIRED: The ZIP or other postal code of the address.\u003c/postal\u003e\u003c/cntaddr\u003e\u003ccntvoice\u003eREQUIRED: The telephone number by which individuals can speak to the organization or individual.\u003c/cntvoice\u003e\u003c/cntinfo\u003e\u003c/metc\u003e\u003cmetd Sync=\"TRUE\"\u003e20140502\u003c/metd\u003e\u003c/metainfo\u003e\u003cmdLang\u003e\u003clanguageCode Sync=\"TRUE\" value=\"fr\"\u003e\u003c/languageCode\u003e\u003c/mdLang\u003e\u003cmdStanName Sync=\"TRUE\"\u003eISO 19115 Informations géographiques - Métadonnées\u003c/mdStanName\u003e\u003cmdStanVer Sync=\"TRUE\"\u003e# 11108\u003c/mdStanVer\u003e\u003cmdChar\u003e\u003cCharSetCd Sync=\"TRUE\" value=\"# 11111\"\u003e\u003c/CharSetCd\u003e\u003c/mdChar\u003e\u003cmdHrLv\u003e\u003cScopeCd Sync=\"TRUE\" value=\"# 11109\"\u003e\u003c/ScopeCd\u003e\u003c/mdHrLv\u003e\u003cmdHrLvName Sync=\"TRUE\"\u003e# 11110\u003c/mdHrLvName\u003e\u003cdistinfo\u003e\u003cresdesc Sync=\"TRUE\"\u003eDownloadable Data\u003c/resdesc\u003e\u003c/distinfo\u003e\u003cdistInfo\u003e\u003cdistributor\u003e\u003cdistorTran\u003e\u003conLineSrc\u003e\u003corDesc Sync=\"TRUE\"\u003e002\u003c/orDesc\u003e\u003clinkage Sync=\"TRUE\"\u003efile://\\\\Vulcain\\RAIECHP\\Travail\\Dif\\MERJE2\\Catalogue du systeme DDE\\Couches de données\\Composante écoforestière\\ESSENCE NAIPF (ORI)\\FGDB.CCL\\ESSENCE_NAIPF_ORI_PROV\\ESSENCE_NAIPF_ORI_PROV.gdb\u003c/linkage\u003e\u003cprotocol Sync=\"TRUE\"\u003eLocal Area Network\u003c/protocol\u003e\u003c/onLineSrc\u003e\u003c/distorTran\u003e\u003cdistorFormat\u003e\u003cformatName Sync=\"TRUE\"\u003eTable de géodatabase fichier\u003c/formatName\u003e\u003c/distorFormat\u003e\u003c/distributor\u003e\u003c/distInfo\u003e\u003ceainfo\u003e\u003cdetailed Name=\"DDE_ESSEN_NAIPF_ORI_VUE\"\u003e\u003centtyp\u003e\u003centtypl Sync=\"TRUE\"\u003eDDE_ESSEN_NAIPF_ORI_VUE\u003c/enttypl\u003e\u003centtypt Sync=\"TRUE\"\u003eTable\u003c/enttypt\u003e\u003centtypc Sync=\"TRUE\"\u003e0\u003c/enttypc\u003e\u003c/enttyp\u003e\u003cattr\u003e\u003cattrlabl Sync=\"TRUE\"\u003eOBJECTID\u003c/attrlabl\u003e\u003cattalias Sync=\"TRUE\"\u003eOBJECTID\u003c/attalias\u003e\u003cattrtype Sync=\"TRUE\"\u003eOID\u003c/attrtype\u003e\u003cattwidth Sync=\"TRUE\"\u003e4\u003c/attwidth\u003e\u003catprecis Sync=\"TRUE\"\u003e0\u003c/atprecis\u003e\u003cattscale Sync=\"TRUE\"\u003e0\u003c/attscale\u003e\u003cattrdef Sync=\"TRUE\"\u003eInternal feature number.\u003c/attrdef\u003e\u003cattrdefs Sync=\"TRUE\"\u003eESRI\u003c/attrdefs\u003e\u003cattrdomv\u003e\u003cudom Sync=\"TRUE\"\u003eSequential unique whole numbers that are automatically generated.\u003c/udom\u003e\u003c/attrdomv\u003e\u003c/attr\u003e\u003cattr\u003e\u003cattrlabl Sync=\"TRUE\"\u003eGEOCODE\u003c/attrlabl\u003e\u003cattalias Sync=\"TRUE\"\u003eGEOCODE\u003c/attalias\u003e\u003cattrtype Sync=\"TRUE\"\u003eString\u003c/attrtype\u003e\u003cattwidth Sync=\"TRUE\"\u003e21\u003c/attwidth\u003e\u003catprecis Sync=\"TRUE\"\u003e0\u003c/atprecis\u003e\u003cattscale Sync=\"TRUE\"\u003e0\u003c/attscale\u003e\u003c/attr\u003e\u003cattr\u003e\u003cattrlabl Sync=\"TRUE\"\u003eETAGE\u003c/attrlabl\u003e\u003cattalias Sync=\"TRUE\"\u003eETAGE\u003c/attalias\u003e\u003cattrtype Sync=\"TRUE\"\u003eString\u003c/attrtype\u003e\u003cattwidth Sync=\"TRUE\"\u003e3\u003c/attwidth\u003e\u003catprecis Sync=\"TRUE\"\u003e0\u003c/atprecis\u003e\u003cattscale Sync=\"TRUE\"\u003e0\u003c/attscale\u003e\u003c/attr\u003e\u003cattr\u003e\u003cattrlabl Sync=\"TRUE\"\u003eESSENCE\u003c/attrlabl\u003e\u003cattalias Sync=\"TRUE\"\u003eESSENCE\u003c/attalias\u003e\u003cattrtype Sync=\"TRUE\"\u003eString\u003c/attrtype\u003e\u003cattwidth Sync=\"TRUE\"\u003e2\u003c/attwidth\u003e\u003catprecis Sync=\"TRUE\"\u003e0\u003c/atprecis\u003e\u003cattscale Sync=\"TRUE\"\u003e0\u003c/attscale\u003e\u003c/attr\u003e\u003cattr\u003e\u003cattrlabl Sync=\"TRUE\"\u003ePRCNT\u003c/attrlabl\u003e\u003cattalias Sync=\"TRUE\"\u003ePRCNT\u003c/attalias\u003e\u003cattrtype Sync=\"TRUE\"\u003eString\u003c/attrtype\u003e\u003cattwidth Sync=\"TRUE\"\u003e1\u003c/attwidth\u003e\u003catprecis Sync=\"TRUE\"\u003e0\u003c/atprecis\u003e\u003cattscale Sync=\"TRUE\"\u003e0\u003c/attscale\u003e\u003c/attr\u003e\u003cattr\u003e\u003cattrlabl Sync=\"TRUE\"\u003eRANG\u003c/attrlabl\u003e\u003cattalias Sync=\"TRUE\"\u003eRANG\u003c/attalias\u003e\u003cattrtype Sync=\"TRUE\"\u003eString\u003c/attrtype\u003e\u003cattwidth Sync=\"TRUE\"\u003e1\u003c/attwidth\u003e\u003catprecis Sync=\"TRUE\"\u003e0\u003c/atprecis\u003e\u003cattscale Sync=\"TRUE\"\u003e0\u003c/attscale\u003e\u003c/attr\u003e\u003c/detailed\u003e\u003c/eainfo\u003e\u003cmdDateSt Sync=\"TRUE\"\u003e20140502\u003c/mdDateSt\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 2,
+      "Name": "gdb",
+      "Owner": "ESSENCE_NAIPF_ORI_PROV_1",
+      "Xml": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?\u003e\r\n\u003cmetadata xml:lang=\"fr\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20140930\u003c/CreaDate\u003e\u003cCreaTime\u003e14420800\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cArcGISstyle\u003eINSPIRE Metadata Directive\u003c/ArcGISstyle\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003cDataProperties\u003e\u003clineage\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.1\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\UncompressFileGeodatabaseData\" Date=\"20140930\" Time=\"113257\"\u003eUncompressFileGeodatabaseData O:\\ESSENCE_NAIPF_ORI_PROV.gdb #\u003c/Process\u003e\u003c/lineage\u003e\u003citemProps\u003e\u003citemLocation\u003e\u003clinkage Sync=\"TRUE\"\u003efile://\\\\210932PT\\O\\FormatSFichiers\\v93\\ESSENCE_NAIPF_ORI_PROV_1.gdb\u003c/linkage\u003e\u003cprotocol Sync=\"TRUE\"\u003eLocal Area Network\u003c/protocol\u003e\u003c/itemLocation\u003e\u003c/itemProps\u003e\u003ccopyHistory\u003e\u003ccopy source=\"O:\\FormatSFichiers\\v93\\ESSENCE_NAIPF_ORI_PROV.gdb\" dest=\"\\\\210932PT\\O\\FormatSFichiers\\v93\\ESSENCE_NAIPF_ORI_PROV_1.gdb\" date=\"20140930\" time=\"14420800\"\u003e\u003c/copy\u003e\u003c/copyHistory\u003e\u003c/DataProperties\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    }
+   ]
+  }
+ ],
+ "domains": {},
+ "relationships": {}
+}

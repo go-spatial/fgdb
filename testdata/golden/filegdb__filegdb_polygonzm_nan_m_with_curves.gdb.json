@@ -1,0 +1,1527 @@
+{
+ "gdal": "GDAL 3.13.3 \"Iowa City\", released 2026/08/13",
+ "fixture": "filegdb/filegdb_polygonzm_nan_m_with_curves.gdb",
+ "layers": [
+  {
+   "name": "sample2",
+   "feature_count": 4,
+   "fid_column": "OBJECTID_1",
+   "geom_type": "MultiPolygonZM",
+   "geom_field": "Shape",
+   "geom_nullable": true,
+   "extent": [
+    532441.967997889,
+    724354.1794062923,
+    535435.804457271,
+    727047.3393132356
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "2157",
+   "fields": [
+    {
+     "name": "Shape_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false,
+     "defaultValue": "FILEGEODATABASE_SHAPE_LENGTH"
+    },
+    {
+     "name": "Shape_Area",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false,
+     "defaultValue": "FILEGEODATABASE_SHAPE_AREA"
+    },
+    {
+     "name": "ReadStatus",
+     "type": "String",
+     "width": 50,
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "ReadStatus": "Pass",
+      "Shape_Area": 945965.04610450193,
+      "Shape_Length": 3971.5514642611092
+     },
+     "wkt": "MULTIPOLYGON Z (((534586.83536802698 725756.1988233421 0,535288.41399038769 726139.41403723881 0,535341.47455846518 725190.21943051927 0,534899.3031578185 724718.56993649341 0,534156.45520473178 725266.862473296 0,534586.83536802698 725756.1988233421 0)))"
+    },
+    {
+     "fid": 2,
+     "p": {
+      "ReadStatus": "Pass",
+      "Shape_Area": 390249.03291309508,
+      "Shape_Length": 2555.5238535091935
+     },
+     "wkt": "MULTIPOLYGON Z (((534810.86887768842 727047.33931323513 0,535093.85857410263 726835.09704092517 0,535435.80445727054 726846.88827827759 0,535388.63950786926 726469.5686830543 0,534975.94620059617 726351.65630954877 0,534639.89593610447 726546.21172583289 0,534563.2528933268 726923.53132105619 0,534810.86887768842 727047.33931323513 0)))"
+    },
+    {
+     "fid": 3,
+     "p": {
+      "ReadStatus": "Fail",
+      "Shape_Area": 1233792.4680644013,
+      "Shape_Length": 4529.5323977034077
+     },
+     "wkt": "MULTISURFACE Z (CURVEPOLYGON Z (COMPOUNDCURVE Z ((532617.69873047806 726263.22202941775 0,533778.74949912541 726793.62120996229 0),CIRCULARSTRING Z (533778.74949912541 726793.62120996229 0,534031.16472415463 726758.1326584057 0,534250.78510353528 726628.75038728863 0),(534250.78510353528 726628.75038728863 0,534489.02737933863 726416.08790256456 0),CIRCULARSTRING Z (534489.02737933863 726416.08790256456 0,534383.79271031497 726183.92729532195 0,534197.72453545779 726009.71042638458 0),(534197.72453545779 726009.71042638458 0,533543.31086250115 725602.91273778677 0,532617.69873047806 726263.22202941775 0))))"
+    },
+    {
+     "fid": 4,
+     "p": {
+      "ReadStatus": "Fail",
+      "Shape_Area": 396199.87099231832,
+      "Shape_Length": 2553.8194025687308
+     },
+     "wkt": "MULTISURFACE Z (CURVEPOLYGON Z (COMPOUNDCURVE Z (CIRCULARSTRING Z (533017.46381044667 724362.04785426334 0,532446.34287367214 724777.16691543534 0,532887.17859010678 725328.6801342126 0),(532887.17859010678 725328.6801342126 0,533017.46381044667 724362.04785426334 0))))"
+    }
+   ]
+  },
+  {
+   "name": "GDB_DBTune",
+   "feature_count": 35,
+   "fid_column": "",
+   "fields": [
+    {
+     "name": "Keyword",
+     "type": "String",
+     "width": 32,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ParameterName",
+     "type": "String",
+     "width": 32,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ConfigString",
+     "type": "String",
+     "width": 2048,
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "ConfigString": "The default datafile configuration.",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "ConfigString": "UTF8",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "CHARACTER_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "ConfigString": "Compressed",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "GEOMETRY_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "ConfigString": "InLine",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "GEOMETRY_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "ConfigString": "InLine",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "BLOB_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "ConfigString": "1TB",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "MAX_FILE_SIZE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "ConfigString": "InLine",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "RASTER_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "ConfigString": "The UTF16 text format configuration.",
+      "Keyword": "TEXT_UTF16",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "ConfigString": "UTF16",
+      "Keyword": "TEXT_UTF16",
+      "ParameterName": "CHARACTER_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "ConfigString": "The 4GB maximum datafile size configuration.",
+      "Keyword": "MAX_FILE_SIZE_4GB",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "ConfigString": "4GB",
+      "Keyword": "MAX_FILE_SIZE_4GB",
+      "ParameterName": "MAX_FILE_SIZE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "ConfigString": "The 256TB maximum datafile size configuration.",
+      "Keyword": "MAX_FILE_SIZE_256TB",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "ConfigString": "256TB",
+      "Keyword": "MAX_FILE_SIZE_256TB",
+      "ParameterName": "MAX_FILE_SIZE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "ConfigString": "The Uncompressed Geometry configuration.",
+      "Keyword": "GEOMETRY_UNCOMPRESSED",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 15,
+     "p": {
+      "ConfigString": "Uncompressed",
+      "Keyword": "GEOMETRY_UNCOMPRESSED",
+      "ParameterName": "GEOMETRY_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 16,
+     "p": {
+      "ConfigString": "The Outofline Geometry configuration.",
+      "Keyword": "GEOMETRY_OUTOFLINE",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 17,
+     "p": {
+      "ConfigString": "OutOfLine",
+      "Keyword": "GEOMETRY_OUTOFLINE",
+      "ParameterName": "GEOMETRY_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 18,
+     "p": {
+      "ConfigString": "The Outofline Blob configuration.",
+      "Keyword": "BLOB_OUTOFLINE",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 19,
+     "p": {
+      "ConfigString": "OutOfLine",
+      "Keyword": "BLOB_OUTOFLINE",
+      "ParameterName": "BLOB_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 20,
+     "p": {
+      "ConfigString": "The Outofline Geometry and Blob configuration.",
+      "Keyword": "GEOMETRY_AND_BLOB_OUTOFLINE",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 21,
+     "p": {
+      "ConfigString": "OutOfLine",
+      "Keyword": "GEOMETRY_AND_BLOB_OUTOFLINE",
+      "ParameterName": "GEOMETRY_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 22,
+     "p": {
+      "ConfigString": "OutOfLine",
+      "Keyword": "GEOMETRY_AND_BLOB_OUTOFLINE",
+      "ParameterName": "BLOB_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 23,
+     "p": {
+      "ConfigString": "The terrains default configuration.",
+      "Keyword": "TERRAIN_DEFAULTS",
+      "ParameterName": "UI_TERRAIN_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 24,
+     "p": {
+      "ConfigString": "OutOfLine",
+      "Keyword": "TERRAIN_DEFAULTS",
+      "ParameterName": "GEOMETRY_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 25,
+     "p": {
+      "ConfigString": "OutOfLine",
+      "Keyword": "TERRAIN_DEFAULTS",
+      "ParameterName": "BLOB_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 26,
+     "p": {
+      "ConfigString": "The Outofline Raster and Blob configuration.",
+      "Keyword": "MOSAICDATASET_DEFAULTS",
+      "ParameterName": "UI_MOSAIC_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 27,
+     "p": {
+      "ConfigString": "OutOfLine",
+      "Keyword": "MOSAICDATASET_DEFAULTS",
+      "ParameterName": "RASTER_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 28,
+     "p": {
+      "ConfigString": "OutOfLine",
+      "Keyword": "MOSAICDATASET_DEFAULTS",
+      "ParameterName": "BLOB_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 29,
+     "p": {
+      "ConfigString": "The mosaic dataset inline configuration.",
+      "Keyword": "MOSAICDATASET_INLINE",
+      "ParameterName": "UI_MOSAIC_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 30,
+     "p": {
+      "ConfigString": "UTF8",
+      "Keyword": "MOSAICDATASET_INLINE",
+      "ParameterName": "CHARACTER_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 31,
+     "p": {
+      "ConfigString": "Compressed",
+      "Keyword": "MOSAICDATASET_INLINE",
+      "ParameterName": "GEOMETRY_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 32,
+     "p": {
+      "ConfigString": "InLine",
+      "Keyword": "MOSAICDATASET_INLINE",
+      "ParameterName": "GEOMETRY_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 33,
+     "p": {
+      "ConfigString": "InLine",
+      "Keyword": "MOSAICDATASET_INLINE",
+      "ParameterName": "BLOB_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 34,
+     "p": {
+      "ConfigString": "1TB",
+      "Keyword": "MOSAICDATASET_INLINE",
+      "ParameterName": "MAX_FILE_SIZE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 35,
+     "p": {
+      "ConfigString": "InLine",
+      "Keyword": "MOSAICDATASET_INLINE",
+      "ParameterName": "RASTER_STORAGE"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_ItemRelationshipTypes",
+   "feature_count": 18,
+   "fid_column": "ObjectID",
+   "fields": [
+    {
+     "name": "UUID",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "OrigItemTypeID",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DestItemTypeID",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ForwardLabel",
+     "type": "String",
+     "width": 255,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "BackwardLabel",
+     "type": "String",
+     "width": 255,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "IsContainment",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "BackwardLabel": "Participates In Parcel Fabric",
+      "DestItemTypeID": "{70737809-852C-4A03-9E22-2CECEA5B9BFA}",
+      "ForwardLabel": "Spatially Manages Feature Class",
+      "IsContainment": 0,
+      "Name": "FeatureClassInParcelFabric",
+      "OrigItemTypeID": "{A3803369-5FC2-4963-BAE0-13EFFC09DD73}",
+      "UUID": "{583A5BAA-3551-41AE-8AA8-1185719F3889}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "BackwardLabel": "Participates In Topology",
+      "DestItemTypeID": "{70737809-852C-4A03-9E22-2CECEA5B9BFA}",
+      "ForwardLabel": "Spatially Manages Feature Class",
+      "IsContainment": 0,
+      "Name": "FeatureClassInTopology",
+      "OrigItemTypeID": "{767152D3-ED66-4325-8774-420D46674E07}",
+      "UUID": "{D088B110-190B-4229-BDF7-89FDDD14D1EA}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "BackwardLabel": "Participates In Network Dataset",
+      "DestItemTypeID": "{CD06BC3B-789D-4C51-AAFA-A467912B8965}",
+      "ForwardLabel": "Manages Table",
+      "IsContainment": 0,
+      "Name": "TableInNetworkDataset",
+      "OrigItemTypeID": "{7771FC7D-A38B-4FD3-8225-639D17E9A131}",
+      "UUID": "{908A4670-1111-48C6-8269-134FDD3FE617}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "BackwardLabel": "Participates In Parcel Fabric",
+      "DestItemTypeID": "{CD06BC3B-789D-4C51-AAFA-A467912B8965}",
+      "ForwardLabel": "Manages Table",
+      "IsContainment": 0,
+      "Name": "TableInParcelFabric",
+      "OrigItemTypeID": "{A3803369-5FC2-4963-BAE0-13EFFC09DD73}",
+      "UUID": "{5F9085E0-788F-4354-AE3C-34C83A7EA784}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "BackwardLabel": "Participates In Terrain",
+      "DestItemTypeID": "{70737809-852C-4A03-9E22-2CECEA5B9BFA}",
+      "ForwardLabel": "Spatially Manages Feature Class",
+      "IsContainment": 0,
+      "Name": "FeatureClassInTerrain",
+      "OrigItemTypeID": "{76357537-3364-48AF-A4BE-783C7C28B5CB}",
+      "UUID": "{55D2F4DC-CB17-4E32-A8C7-47591E8C71DE}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "BackwardLabel": "Participates In Sync Replica",
+      "DestItemTypeID": "{D86502F9-9758-45C6-9D23-6DD1A0107B47}",
+      "ForwardLabel": "Sync Dataset",
+      "IsContainment": 1,
+      "Name": "SyncDatasetInSyncReplica",
+      "OrigItemTypeID": "{5B966567-FB87-4DDE-938B-B4B37423539D}",
+      "UUID": "{CC28387C-441F-4D7C-A802-41A160317FE0}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "BackwardLabel": "Dataset Of Sync Dataset",
+      "DestItemTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "ForwardLabel": "Replicated Dataset",
+      "IsContainment": 0,
+      "Name": "DatasetOfSyncDataset",
+      "OrigItemTypeID": "{D86502F9-9758-45C6-9D23-6DD1A0107B47}",
+      "UUID": "{79CC71C8-B7D9-4141-9014-B6373E236ABB}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "BackwardLabel": "Child Folder Of",
+      "DestItemTypeID": "{F3783E6F-65CA-4514-8315-CE3985DAD3B1}",
+      "ForwardLabel": "Parent Folder Of",
+      "IsContainment": 1,
+      "Name": "FolderInFolder",
+      "OrigItemTypeID": "{F3783E6F-65CA-4514-8315-CE3985DAD3B1}",
+      "UUID": "{0D10B3A7-2F64-45E6-B7AC-2FC27BF2133C}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "BackwardLabel": "Participates In Network Dataset",
+      "DestItemTypeID": "{70737809-852C-4A03-9E22-2CECEA5B9BFA}",
+      "ForwardLabel": "Spatially Manages Feature Class",
+      "IsContainment": 0,
+      "Name": "FeatureClassInNetworkDataset",
+      "OrigItemTypeID": "{7771FC7D-A38B-4FD3-8225-639D17E9A131}",
+      "UUID": "{B32B8563-0B96-4D32-92C4-086423AE9962}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "BackwardLabel": "Participates In Replica",
+      "DestItemTypeID": "{D98421EB-D582-4713-9484-43304D0810F6}",
+      "ForwardLabel": "Replicated Dataset",
+      "IsContainment": 1,
+      "Name": "ReplicaDatasetInReplica",
+      "OrigItemTypeID": "{4ED4A58E-621F-4043-95ED-850FBA45FCBC}",
+      "UUID": "{8DB31AF1-DF7C-4632-AA10-3CC44B0C6914}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "BackwardLabel": "Dataset of Replicated Dataset",
+      "DestItemTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "ForwardLabel": "Replicated Dataset",
+      "IsContainment": 0,
+      "Name": "DatasetOfReplicaDataset",
+      "OrigItemTypeID": "{D98421EB-D582-4713-9484-43304D0810F6}",
+      "UUID": "{D022DE33-45BD-424C-88BF-5B1B6B957BD3}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "BackwardLabel": "Destination Of",
+      "DestItemTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "ForwardLabel": "Origin Of",
+      "IsContainment": 0,
+      "Name": "DatasetsRelatedThrough",
+      "OrigItemTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{725BADAB-3452-491B-A795-55F32D67229C}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "BackwardLabel": "Contained In FeatureDataset",
+      "DestItemTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "ForwardLabel": "Contains Dataset",
+      "IsContainment": 1,
+      "Name": "DatasetInFeatureDataset",
+      "OrigItemTypeID": "{74737149-DCB5-4257-8904-B9724E32A530}",
+      "UUID": "{A1633A59-46BA-4448-8706-D8ABE2B2B02E}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "BackwardLabel": "Contained in Dataset",
+      "DestItemTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "ForwardLabel": "Contains Dataset",
+      "IsContainment": 1,
+      "Name": "DatasetInFolder",
+      "OrigItemTypeID": "{F3783E6F-65CA-4514-8315-CE3985DAD3B1}",
+      "UUID": "{DC78F1AB-34E4-43AC-BA47-1C4EABD0E7C7}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 15,
+     "p": {
+      "BackwardLabel": "Participates In Geometric Network",
+      "DestItemTypeID": "{70737809-852C-4A03-9E22-2CECEA5B9BFA}",
+      "ForwardLabel": "Spatially Manages Feature Class",
+      "IsContainment": 0,
+      "Name": "FeatureClassInGeometricNetwork",
+      "OrigItemTypeID": "{73718A66-AFB9-4B88-A551-CFFA0AE12620}",
+      "UUID": "{DC739A70-9B71-41E8-868C-008CF46F16D7}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 16,
+     "p": {
+      "BackwardLabel": "Contained In Folder",
+      "DestItemTypeID": "{8405ADD5-8DF8-4227-8FAC-3FCADE073386}",
+      "ForwardLabel": "Contains Item",
+      "IsContainment": 1,
+      "Name": "ItemInFolder",
+      "OrigItemTypeID": "{F3783E6F-65CA-4514-8315-CE3985DAD3B1}",
+      "UUID": "{5DD0C1AF-CB3D-4FEA-8C51-CB3BA8D77CDB}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 17,
+     "p": {
+      "BackwardLabel": "Contained in Dataset",
+      "DestItemTypeID": "{8637F1ED-8C04-4866-A44A-1CB8288B3C63}",
+      "ForwardLabel": "Contains Domain",
+      "IsContainment": 0,
+      "Name": "DomainInDataset",
+      "OrigItemTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{17E08ADB-2B31-4DCD-8FDD-DF529E88F843}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 18,
+     "p": {
+      "BackwardLabel": "Represented Feature Class",
+      "DestItemTypeID": "{A300008D-0CEA-4F6A-9DFA-46AF829A3DF2}",
+      "ForwardLabel": "Feature Class Representation",
+      "IsContainment": 0,
+      "Name": "RepresentationOfFeatureClass",
+      "OrigItemTypeID": "{70737809-852C-4A03-9E22-2CECEA5B9BFA}",
+      "UUID": "{E79B44E3-F833-4B12-90A1-364EC4DDC43E}"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_ItemRelationships",
+   "feature_count": 1,
+   "fid_column": "ObjectID",
+   "fields": [
+    {
+     "name": "UUID",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "OriginID",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DestID",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Type",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Attributes",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Properties",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 3,
+     "p": {
+      "Attributes": null,
+      "DestID": "{90950FC0-0435-4C1C-B09F-14FBCBE5802B}",
+      "OriginID": "{D64ED042-C809-4F9F-8ABE-121F87B2F1A4}",
+      "Properties": 1,
+      "Type": "{DC78F1AB-34E4-43AC-BA47-1C4EABD0E7C7}",
+      "UUID": "{E9A371EE-98D9-4175-9E07-844EAE8684BA}"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_ItemTypes",
+   "feature_count": 34,
+   "fid_column": "ObjectID",
+   "fields": [
+    {
+     "name": "UUID",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ParentTypeID",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "Name": "Parcel Fabric",
+      "ParentTypeID": "{77292603-930F-475D-AE4F-B8970F42F394}",
+      "UUID": "{A3803369-5FC2-4963-BAE0-13EFFC09DD73}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "Name": "Replica Dataset",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{D98421EB-D582-4713-9484-43304D0810F6}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "Name": "Replica",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{4ED4A58E-621F-4043-95ED-850FBA45FCBC}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "Name": "Terrain",
+      "ParentTypeID": "{77292603-930F-475D-AE4F-B8970F42F394}",
+      "UUID": "{76357537-3364-48AF-A4BE-783C7C28B5CB}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "Name": "Range Domain",
+      "ParentTypeID": "{8637F1ED-8C04-4866-A44A-1CB8288B3C63}",
+      "UUID": "{C29DA988-8C3E-45F7-8B5C-18E51EE7BEB4}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "Name": "Representation Class",
+      "ParentTypeID": "{77292603-930F-475D-AE4F-B8970F42F394}",
+      "UUID": "{A300008D-0CEA-4F6A-9DFA-46AF829A3DF2}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "Name": "Tin",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{FBDD7DD6-4A25-40B7-9A1A-ECC3D1172447}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "Name": "Workspace Extension",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{DC9EF677-1AA3-45A7-8ACD-303A5202D0DC}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "Name": "Workspace",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{C673FE0F-7280-404F-8532-20755DD8FC06}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "Name": "Feature Dataset",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{74737149-DCB5-4257-8904-B9724E32A530}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "Name": "Toolbox",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{DB1B697A-3BB6-426A-98A2-6EE7A4C6AED3}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "Name": "Survey Dataset",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{E6302665-416B-44FA-BE33-4E15916BA101}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "Name": "Dataset",
+      "ParentTypeID": "{FFD09C28-FE70-4E25-907C-AF8E8A5EC5F3}",
+      "UUID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "Name": "Item",
+      "ParentTypeID": "{00000000-0000-0000-0000-000000000000}",
+      "UUID": "{8405ADD5-8DF8-4227-8FAC-3FCADE073386}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 15,
+     "p": {
+      "Name": "Mosaic Dataset",
+      "ParentTypeID": "{77292603-930F-475D-AE4F-B8970F42F394}",
+      "UUID": "{F8413DCB-2248-4935-BFE9-315F397E5110}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 16,
+     "p": {
+      "Name": "Table",
+      "ParentTypeID": "{D4912162-3413-476E-9DA4-2AEFBBC16939}",
+      "UUID": "{CD06BC3B-789D-4C51-AAFA-A467912B8965}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 17,
+     "p": {
+      "Name": "Network Dataset",
+      "ParentTypeID": "{77292603-930F-475D-AE4F-B8970F42F394}",
+      "UUID": "{7771FC7D-A38B-4FD3-8225-639D17E9A131}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 18,
+     "p": {
+      "Name": "Catalog Dataset",
+      "ParentTypeID": "{77292603-930F-475D-AE4F-B8970F42F394}",
+      "UUID": "{787BEA35-4A86-494F-BB48-500B96145B58}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 19,
+     "p": {
+      "Name": "Historical Marker",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{DC64B6E4-DC0F-43BD-B4F5-F22385DCF055}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 20,
+     "p": {
+      "Name": "Coded Value Domain",
+      "ParentTypeID": "{8637F1ED-8C04-4866-A44A-1CB8288B3C63}",
+      "UUID": "{8C368B12-A12E-4C7E-9638-C9C64E69E98F}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 21,
+     "p": {
+      "Name": "Raster Dataset",
+      "ParentTypeID": "{D4912162-3413-476E-9DA4-2AEFBBC16939}",
+      "UUID": "{5ED667A3-9CA9-44A2-8029-D95BF23704B9}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 22,
+     "p": {
+      "Name": "Extension Dataset",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{77292603-930F-475D-AE4F-B8970F42F394}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 23,
+     "p": {
+      "Name": "Resource",
+      "ParentTypeID": "{8405ADD5-8DF8-4227-8FAC-3FCADE073386}",
+      "UUID": "{FFD09C28-FE70-4E25-907C-AF8E8A5EC5F3}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 24,
+     "p": {
+      "Name": "Schematic Dataset",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{D5A40288-029E-4766-8C81-DE3F61129371}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 25,
+     "p": {
+      "Name": "Folder",
+      "ParentTypeID": "{8405ADD5-8DF8-4227-8FAC-3FCADE073386}",
+      "UUID": "{F3783E6F-65CA-4514-8315-CE3985DAD3B1}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 26,
+     "p": {
+      "Name": "Sync Dataset",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{D86502F9-9758-45C6-9D23-6DD1A0107B47}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 27,
+     "p": {
+      "Name": "Raster Catalog",
+      "ParentTypeID": "{D4912162-3413-476E-9DA4-2AEFBBC16939}",
+      "UUID": "{35B601F7-45CE-4AFF-ADB7-7702D3839B12}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 28,
+     "p": {
+      "Name": "Domain",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{8637F1ED-8C04-4866-A44A-1CB8288B3C63}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 29,
+     "p": {
+      "Name": "Sync Replica",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{5B966567-FB87-4DDE-938B-B4B37423539D}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 30,
+     "p": {
+      "Name": "Feature Class",
+      "ParentTypeID": "{D4912162-3413-476E-9DA4-2AEFBBC16939}",
+      "UUID": "{70737809-852C-4A03-9E22-2CECEA5B9BFA}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 31,
+     "p": {
+      "Name": "Topology",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{767152D3-ED66-4325-8774-420D46674E07}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 32,
+     "p": {
+      "Name": "AbstractTable",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{D4912162-3413-476E-9DA4-2AEFBBC16939}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 33,
+     "p": {
+      "Name": "Relationship Class",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{B606A7E1-FA5B-439C-849C-6E9C2481537B}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 34,
+     "p": {
+      "Name": "Geometric Network",
+      "ParentTypeID": "{28DA9E89-FF80-4D6D-8926-4EE2B161677D}",
+      "UUID": "{73718A66-AFB9-4B88-A551-CFFA0AE12620}"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_Items",
+   "feature_count": 3,
+   "fid_column": "ObjectID",
+   "geom_type": "MultiPolygon",
+   "geom_field": "Shape",
+   "geom_nullable": true,
+   "extent": [
+    -9.013252999999992,
+    -25.928983000000002,
+    28.047132000000005,
+    53.28979699999999
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "UUID",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Type",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "PhysicalName",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Path",
+     "type": "String",
+     "width": 260,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DatasetSubtype1",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DatasetSubtype2",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DatasetInfo1",
+     "type": "String",
+     "width": 255,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DatasetInfo2",
+     "type": "String",
+     "width": 255,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "URL",
+     "type": "String",
+     "width": 255,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Definition",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Documentation",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ItemInfo",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Properties",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Defaults",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "DatasetInfo1": null,
+      "DatasetInfo2": null,
+      "DatasetSubtype1": null,
+      "DatasetSubtype2": null,
+      "Defaults": null,
+      "Definition": null,
+      "Documentation": null,
+      "ItemInfo": null,
+      "Name": "",
+      "Path": "\\",
+      "PhysicalName": "",
+      "Properties": 1,
+      "Type": "{F3783E6F-65CA-4514-8315-CE3985DAD3B1}",
+      "URL": "",
+      "UUID": "{D64ED042-C809-4F9F-8ABE-121F87B2F1A4}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "DatasetInfo1": null,
+      "DatasetInfo2": null,
+      "DatasetSubtype1": null,
+      "DatasetSubtype2": null,
+      "Defaults": null,
+      "Definition": "\u003cDEWorkspace xsi:type='typens:DEWorkspace' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:typens='http://www.esri.com/schemas/ArcGIS/10.4'\u003e\u003cCatalogPath\u003e\\\u003c/CatalogPath\u003e\u003cName\u003e\u003c/Name\u003e\u003cChildrenExpanded\u003efalse\u003c/ChildrenExpanded\u003e\u003cWorkspaceType\u003eesriLocalDatabaseWorkspace\u003c/WorkspaceType\u003e\u003cWorkspaceFactoryProgID\u003e\u003c/WorkspaceFactoryProgID\u003e\u003cConnectionString\u003e\u003c/ConnectionString\u003e\u003cConnectionInfo xsi:nil='true'/\u003e\u003cDomains xsi:type='typens:ArrayOfDomain'\u003e\u003c/Domains\u003e\u003cMajorVersion\u003e3\u003c/MajorVersion\u003e\u003cMinorVersion\u003e0\u003c/MinorVersion\u003e\u003cBugfixVersion\u003e0\u003c/BugfixVersion\u003e\u003cRealm\u003e\u003c/Realm\u003e\u003c/DEWorkspace\u003e",
+      "Documentation": null,
+      "ItemInfo": null,
+      "Name": "Workspace",
+      "Path": "",
+      "PhysicalName": "WORKSPACE",
+      "Properties": 0,
+      "Type": "{C673FE0F-7280-404F-8532-20755DD8FC06}",
+      "URL": "",
+      "UUID": "{BF546016-3510-4C36-B52B-586F34DC5E72}"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "DatasetInfo1": "Shape",
+      "DatasetInfo2": null,
+      "DatasetSubtype1": 1,
+      "DatasetSubtype2": 4,
+      "Defaults": null,
+      "Definition": "\u003cDEFeatureClassInfo xsi:type='typens:DEFeatureClassInfo' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xs='http://www.w3.org/2001/XMLSchema' xmlns:typens='http://www.esri.com/schemas/ArcGIS/10.4'\u003e\u003cCatalogPath\u003e\\sample2\u003c/CatalogPath\u003e\u003cName\u003esample2\u003c/Name\u003e\u003cChildrenExpanded\u003efalse\u003c/ChildrenExpanded\u003e\u003cDatasetType\u003eesriDTFeatureClass\u003c/DatasetType\u003e\u003cDSID\u003e5\u003c/DSID\u003e\u003cVersioned\u003efalse\u003c/Versioned\u003e\u003cCanVersion\u003efalse\u003c/CanVersion\u003e\u003cConfigurationKeyword\u003e\u003c/ConfigurationKeyword\u003e\u003cRequiredGeodatabaseClientVersion\u003e10.0\u003c/RequiredGeodatabaseClientVersion\u003e\u003cHasOID\u003etrue\u003c/HasOID\u003e\u003cOIDFieldName\u003eOBJECTID_1\u003c/OIDFieldName\u003e\u003cGPFieldInfoExs xsi:type='typens:ArrayOfGPFieldInfoEx'\u003e\u003cGPFieldInfoEx xsi:type='typens:GPFieldInfoEx'\u003e\u003cName\u003eOBJECTID_1\u003c/Name\u003e\u003cModelName\u003eOBJECTID_1\u003c/ModelName\u003e\u003cFieldType\u003eesriFieldTypeOID\u003c/FieldType\u003e\u003cIsNullable\u003efalse\u003c/IsNullable\u003e\u003cRequired\u003etrue\u003c/Required\u003e\u003cEditable\u003efalse\u003c/Editable\u003e\u003c/GPFieldInfoEx\u003e\u003cGPFieldInfoEx xsi:type='typens:GPFieldInfoEx'\u003e\u003cName\u003eShape\u003c/Name\u003e\u003cModelName\u003eShape\u003c/ModelName\u003e\u003cFieldType\u003eesriFieldTypeGeometry\u003c/FieldType\u003e\u003cIsNullable\u003etrue\u003c/IsNullable\u003e\u003cRequired\u003etrue\u003c/Required\u003e\u003c/GPFieldInfoEx\u003e\u003cGPFieldInfoEx xsi:type='typens:GPFieldInfoEx'\u003e\u003cName\u003eShape_Length\u003c/Name\u003e\u003cModelName\u003eShape_Length\u003c/ModelName\u003e\u003cFieldType\u003eesriFieldTypeDouble\u003c/FieldType\u003e\u003cIsNullable\u003etrue\u003c/IsNullable\u003e\u003cRequired\u003etrue\u003c/Required\u003e\u003cEditable\u003efalse\u003c/Editable\u003e\u003c/GPFieldInfoEx\u003e\u003cGPFieldInfoEx xsi:type='typens:GPFieldInfoEx'\u003e\u003cName\u003eShape_Area\u003c/Name\u003e\u003cModelName\u003eShape_Area\u003c/ModelName\u003e\u003cFieldType\u003eesriFieldTypeDouble\u003c/FieldType\u003e\u003cIsNullable\u003etrue\u003c/IsNullable\u003e\u003cRequired\u003etrue\u003c/Required\u003e\u003cEditable\u003efalse\u003c/Editable\u003e\u003c/GPFieldInfoEx\u003e\u003cGPFieldInfoEx xsi:type='typens:GPFieldInfoEx'\u003e\u003cName\u003eReadStatus\u003c/Name\u003e\u003cFieldType\u003eesriFieldTypeString\u003c/FieldType\u003e\u003cIsNullable\u003etrue\u003c/IsNullable\u003e\u003c/GPFieldInfoEx\u003e\u003c/GPFieldInfoExs\u003e\u003cCLSID\u003e{52353152-891A-11D0-BEC6-00805F7C4268}\u003c/CLSID\u003e\u003cEXTCLSID\u003e\u003c/EXTCLSID\u003e\u003cRelationshipClassNames xsi:type='typens:Names'\u003e\u003c/RelationshipClassNames\u003e\u003cAliasName\u003e\u003c/AliasName\u003e\u003cModelName\u003e\u003c/ModelName\u003e\u003cHasGlobalID\u003efalse\u003c/HasGlobalID\u003e\u003cGlobalIDFieldName\u003e\u003c/GlobalIDFieldName\u003e\u003cRasterFieldName\u003e\u003c/RasterFieldName\u003e\u003cExtensionProperties xsi:type='typens:PropertySet'\u003e\u003cPropertyArray xsi:type='typens:ArrayOfPropertySetProperty'\u003e\u003c/PropertyArray\u003e\u003c/ExtensionProperties\u003e\u003cControllerMemberships xsi:type='typens:ArrayOfControllerMembership'\u003e\u003c/ControllerMemberships\u003e\u003cEditorTrackingEnabled\u003efalse\u003c/EditorTrackingEnabled\u003e\u003cCreatorFieldName\u003e\u003c/CreatorFieldName\u003e\u003cCreatedAtFieldName\u003e\u003c/CreatedAtFieldName\u003e\u003cEditorFieldName\u003e\u003c/EditorFieldName\u003e\u003cEditedAtFieldName\u003e\u003c/EditedAtFieldName\u003e\u003cIsTimeInUTC\u003etrue\u003c/IsTimeInUTC\u003e\u003cFeatureType\u003eesriFTSimple\u003c/FeatureType\u003e\u003cShapeType\u003eesriGeometryPolygon\u003c/ShapeType\u003e\u003cShapeFieldName\u003eShape\u003c/ShapeFieldName\u003e\u003cHasM\u003etrue\u003c/HasM\u003e\u003cHasZ\u003etrue\u003c/HasZ\u003e\u003cHasSpatialIndex\u003etrue\u003c/HasSpatialIndex\u003e\u003cAreaFieldName\u003eShape_Area\u003c/AreaFieldName\u003e\u003cLengthFieldName\u003eShape_Length\u003c/LengthFieldName\u003e\u003cExtent xsi:type='typens:EnvelopeN'\u003e\u003cXMin\u003e532441.96799788938\u003c/XMin\u003e\u003cYMin\u003e724354.17940629227\u003c/YMin\u003e\u003cXMax\u003e535435.80445727054\u003c/XMax\u003e\u003cYMax\u003e727047.33931323513\u003c/YMax\u003e\u003cZMin\u003e0\u003c/ZMin\u003e\u003cZMax\u003e0\u003c/ZMax\u003e\u003cMMin\u003eNaN\u003c/MMin\u003e\u003cMMax\u003eNaN\u003c/MMax\u003e\u003cSpatialReference xsi:type='typens:ProjectedCoordinateSystem'\u003e\u003cWKT\u003ePROJCS[\u0026quot;IRENET95_Irish_Transverse_Mercator\u0026quot;,GEOGCS[\u0026quot;GCS_IRENET95\u0026quot;,DATUM[\u0026quot;D_IRENET95\u0026quot;,SPHEROID[\u0026quot;GRS_1980\u0026quot;,6378137.0,298.257222101]],PRIMEM[\u0026quot;Greenwich\u0026quot;,0.0],UNIT[\u0026quot;Degree\u0026quot;,0.0174532925199433]],PROJECTION[\u0026quot;Transverse_Mercator\u0026quot;],PARAMETER[\u0026quot;False_Easting\u0026quot;,600000.0],PARAMETER[\u0026quot;False_Northing\u0026quot;,750000.0],PARAMETER[\u0026quot;Central_Meridian\u0026quot;,-8.0],PARAMETER[\u0026quot;Scale_Factor\u0026quot;,0.99982],PARAMETER[\u0026quot;Latitude_Of_Origin\u0026quot;,53.5],UNIT[\u0026quot;Meter\u0026quot;,1.0],AUTHORITY[\u0026quot;EPSG\u0026quot;,2157]]\u003c/WKT\u003e\u003cXOrigin\u003e-5022200\u003c/XOrigin\u003e\u003cYOrigin\u003e-15179500\u003c/YOrigin\u003e\u003cXYScale\u003e450346452.34347922\u003c/XYScale\u003e\u003cZOrigin\u003e-100000\u003c/ZOrigin\u003e\u003cZScale\u003e10000\u003c/ZScale\u003e\u003cMOrigin\u003e-100000\u003c/MOrigin\u003e\u003cMScale\u003e10000\u003c/MScale\u003e\u003cXYTolerance\u003e0.001\u003c/XYTolerance\u003e\u003cZTolerance\u003e0.001\u003c/ZTolerance\u003e\u003cMTolerance\u003e0.001\u003c/MTolerance\u003e\u003cHighPrecision\u003etrue\u003c/HighPrecision\u003e\u003cWKID\u003e2157\u003c/WKID\u003e\u003cLatestWKID\u003e2157\u003c/LatestWKID\u003e\u003c/SpatialReference\u003e\u003c/Extent\u003e\u003cSpatialReference xsi:type='typens:ProjectedCoordinateSystem'\u003e\u003cWKT\u003ePROJCS[\u0026quot;IRENET95_Irish_Transverse_Mercator\u0026quot;,GEOGCS[\u0026quot;GCS_IRENET95\u0026quot;,DATUM[\u0026quot;D_IRENET95\u0026quot;,SPHEROID[\u0026quot;GRS_1980\u0026quot;,6378137.0,298.257222101]],PRIMEM[\u0026quot;Greenwich\u0026quot;,0.0],UNIT[\u0026quot;Degree\u0026quot;,0.0174532925199433]],PROJECTION[\u0026quot;Transverse_Mercator\u0026quot;],PARAMETER[\u0026quot;False_Easting\u0026quot;,600000.0],PARAMETER[\u0026quot;False_Northing\u0026quot;,750000.0],PARAMETER[\u0026quot;Central_Meridian\u0026quot;,-8.0],PARAMETER[\u0026quot;Scale_Factor\u0026quot;,0.99982],PARAMETER[\u0026quot;Latitude_Of_Origin\u0026quot;,53.5],UNIT[\u0026quot;Meter\u0026quot;,1.0],AUTHORITY[\u0026quot;EPSG\u0026quot;,2157]]\u003c/WKT\u003e\u003cXOrigin\u003e-5022200\u003c/XOrigin\u003e\u003cYOrigin\u003e-15179500\u003c/YOrigin\u003e\u003cXYScale\u003e450346452.34347922\u003c/XYScale\u003e\u003cZOrigin\u003e-100000\u003c/ZOrigin\u003e\u003cZScale\u003e10000\u003c/ZScale\u003e\u003cMOrigin\u003e-100000\u003c/MOrigin\u003e\u003cMScale\u003e10000\u003c/MScale\u003e\u003cXYTolerance\u003e0.001\u003c/XYTolerance\u003e\u003cZTolerance\u003e0.001\u003c/ZTolerance\u003e\u003cMTolerance\u003e0.001\u003c/MTolerance\u003e\u003cHighPrecision\u003etrue\u003c/HighPrecision\u003e\u003cWKID\u003e2157\u003c/WKID\u003e\u003cLatestWKID\u003e2157\u003c/LatestWKID\u003e\u003c/SpatialReference\u003e\u003cChangeTracked\u003efalse\u003c/ChangeTracked\u003e\u003cFieldFilteringEnabled\u003efalse\u003c/FieldFilteringEnabled\u003e\u003cFilteredFieldNames xsi:type='typens:Names'\u003e\u003c/FilteredFieldNames\u003e\u003c/DEFeatureClassInfo\u003e",
+      "Documentation": "\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20170824\u003c/CreaDate\u003e\u003cCreaTime\u003e14273300\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003cDataProperties\u003e\u003clineage\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20160730\" Time=\"105123\"\u003eCalculateField aPgZM LongInteger1234567890 \"Now (  )\" VB #\u003c/Process\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20160730\" Time=\"105143\"\u003eCalculateField aPgZM longString123456789 sdafsadfasdfasf VB #\u003c/Process\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20160730\" Time=\"105200\"\u003eCalculateField aPgZM longString123456789 \"sdafsadfasdfasf\" VB #\u003c/Process\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20160730\" Time=\"105230\"\u003eCalculateField aPgZM LongInteger1234567890 \"[OBJECTID_1]* [OBJECTID_1]\" VB #\u003c/Process\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20160730\" Time=\"105245\"\u003eCalculateField aPgZM LongDate12345678912345 \"Now (  )\" VB #\u003c/Process\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20160730\" Time=\"105322\"\u003eCalculateField aPgZM LongDate12345678912345 3245345425 VB #\u003c/Process\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20160813\" Time=\"100620\"\u003eCalculateField aPgZM guid1 222 VB #\u003c/Process\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20170117\" Time=\"110631\"\u003eCalculateField aPgZM aaa \"a\" VB #\u003c/Process\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20170117\" Time=\"110642\"\u003eCalculateField aPgZM aaa \"aa\" VB #\u003c/Process\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20170117\" Time=\"121955\"\u003eCalculateField aPgZM LongInteger1234567890 [OBJECTID_1] VB #\u003c/Process\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20170117\" Time=\"122018\"\u003eCalculateField aPgZM longString123456789 \"[OBJECTID_1] \u0026amp; a\" VB #\u003c/Process\u003e\u003cProcess ToolSource=\"c:\\program files (x86)\\arcgis\\desktop10.4\\ArcToolbox\\Toolboxes\\Data Management Tools.tbx\\CalculateField\" Date=\"20170117\" Time=\"122032\"\u003eCalculateField aPgZM longString123456789 \"[OBJECTID_1] \u0026amp; \" a\"\" VB #\u003c/Process\u003e\u003c/lineage\u003e\u003citemProps\u003e\u003citemLocation\u003e\u003clinkage Sync=\"TRUE\"\u003efile://\\\\VMBASEW81GEN1\\C$\\00\\sampleFGDB.gdb\u003c/linkage\u003e\u003cprotocol Sync=\"TRUE\"\u003eLocal Area Network\u003c/protocol\u003e\u003c/itemLocation\u003e\u003c/itemProps\u003e\u003c/DataProperties\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n",
+      "ItemInfo": null,
+      "Name": "sample2",
+      "Path": "\\sample2",
+      "PhysicalName": "SAMPLE2",
+      "Properties": 1,
+      "Type": "{70737809-852C-4A03-9E22-2CECEA5B9BFA}",
+      "URL": "",
+      "UUID": "{90950FC0-0435-4C1C-B09F-14FBCBE5802B}"
+     },
+     "wkt": "MULTIPOLYGON (((-9.0126799999999889 53.265223999999989,-9.0132529999999917 53.289423999999997,-8.9683579999999949 53.289796999999993,-8.9678110000000117 53.265597000000014,-9.0126799999999889 53.265223999999989)))"
+    }
+   ]
+  },
+  {
+   "name": "GDB_SpatialRefs",
+   "feature_count": 4,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "SRTEXT",
+     "type": "String",
+     "width": 2048,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseX",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseY",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "XYUnits",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseZ",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ZUnits",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseM",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "MUnits",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "XYTolerance",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ZTolerance",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "MTolerance",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "FalseM": -100000.0,
+      "FalseX": -180.0,
+      "FalseY": -90.0,
+      "FalseZ": -100000.0,
+      "MTolerance": 0.001,
+      "MUnits": 10000.0,
+      "SRTEXT": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]",
+      "XYTolerance": 1.9999999999999999e-06,
+      "XYUnits": 1000000.0,
+      "ZTolerance": 0.001,
+      "ZUnits": 10000.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "FalseM": -100000.0,
+      "FalseX": -5120900.0,
+      "FalseY": 1900.0,
+      "FalseZ": -100000.0,
+      "MTolerance": 0.001,
+      "MUnits": 10000.0,
+      "SRTEXT": "PROJCS[\"WGS_1984_UTM_Zone_35S\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",10000000.0],PARAMETER[\"Central_Meridian\",27.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"Latitude_Of_Origin\",0.0],UNIT[\"Meter\",1.0]]",
+      "XYTolerance": 0.001,
+      "XYUnits": 450445547.3910538,
+      "ZTolerance": 0.001,
+      "ZUnits": 10000.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "FalseM": 0.0,
+      "FalseX": -5120900.0,
+      "FalseY": 1900.0,
+      "FalseZ": 4962.4088316760663,
+      "MTolerance": 0.001,
+      "MUnits": 865029066769.25269,
+      "SRTEXT": "PROJCS[\"WGS_1984_UTM_Zone_35S\",GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",500000.0],PARAMETER[\"False_Northing\",10000000.0],PARAMETER[\"Central_Meridian\",27.0],PARAMETER[\"Scale_Factor\",0.9996],PARAMETER[\"Latitude_Of_Origin\",0.0],UNIT[\"Meter\",1.0]]",
+      "XYTolerance": 0.001,
+      "XYUnits": 450445547.3910538,
+      "ZTolerance": 0.001,
+      "ZUnits": 1652639985101.5356
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "FalseM": -100000.0,
+      "FalseX": -5022200.0,
+      "FalseY": -15179500.0,
+      "FalseZ": -100000.0,
+      "MTolerance": 0.001,
+      "MUnits": 10000.0,
+      "SRTEXT": "PROJCS[\"IRENET95_Irish_Transverse_Mercator\",GEOGCS[\"GCS_IRENET95\",DATUM[\"D_IRENET95\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"False_Easting\",600000.0],PARAMETER[\"False_Northing\",750000.0],PARAMETER[\"Central_Meridian\",-8.0],PARAMETER[\"Scale_Factor\",0.99982],PARAMETER[\"Latitude_Of_Origin\",53.5],UNIT[\"Meter\",1.0]]",
+      "XYTolerance": 0.001,
+      "XYUnits": 450346452.34347922,
+      "ZTolerance": 0.001,
+      "ZUnits": 10000.0
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_SystemCatalog",
+   "feature_count": 9,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FileFormat",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "FileFormat": 0,
+      "Name": "GDB_SystemCatalog"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "FileFormat": 0,
+      "Name": "GDB_DBTune"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "FileFormat": 0,
+      "Name": "GDB_SpatialRefs"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "FileFormat": 0,
+      "Name": "GDB_Items"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "FileFormat": 0,
+      "Name": "GDB_ItemTypes"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "FileFormat": 0,
+      "Name": "GDB_ItemRelationships"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "FileFormat": 0,
+      "Name": "GDB_ItemRelationshipTypes"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "FileFormat": 2,
+      "Name": "GDB_ReplicaLog"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "FileFormat": 0,
+      "Name": "sample2"
+     },
+     "wkt": null
+    }
+   ]
+  }
+ ],
+ "domains": {},
+ "relationships": {}
+}

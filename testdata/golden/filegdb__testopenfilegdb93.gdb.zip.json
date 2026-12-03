@@ -1,0 +1,9234 @@
+{
+ "gdal": "GDAL 3.13.3 \"Iowa City\", released 2026/08/13",
+ "fixture": "filegdb/testopenfilegdb93.gdb.zip",
+ "layers": [
+  {
+   "name": "none",
+   "feature_count": 6,
+   "fid_column": "OBJECTID",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 6,
+     "p": {
+      "adate": null,
+      "binary": null,
+      "binary2": null,
+      "float": null,
+      "guid": null,
+      "id": null,
+      "int": null,
+      "nullint": null,
+      "real": null,
+      "smallint": null,
+      "str": null,
+      "xml": null
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "big_layer",
+   "feature_count": 341,
+   "fid_column": "OBJECTID",
+   "fields": [
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 15,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 16,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 17,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 18,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 19,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 20,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 21,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 22,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 23,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 24,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 25,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 26,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 27,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 28,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 29,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 30,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 31,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 32,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 33,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 34,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 35,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 36,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 37,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 38,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 39,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 40,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 41,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 42,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 43,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 44,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 45,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 46,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 47,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 48,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 49,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 50,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 51,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 52,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 53,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 54,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 55,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 56,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 57,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 58,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 59,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 60,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 61,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 62,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 63,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 64,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 65,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 66,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 67,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 68,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 69,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 70,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 71,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 72,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 73,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 74,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 75,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 76,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 77,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 78,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 79,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 80,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 81,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 82,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 83,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 84,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 85,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 86,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 87,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 88,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 89,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 90,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 91,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 92,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 93,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 94,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 95,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 96,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 97,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 98,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 99,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 100,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 101,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 102,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 103,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 104,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 105,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 106,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 107,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 108,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 109,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 110,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 111,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 112,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 113,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 114,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 115,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 116,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 117,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 118,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 119,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 120,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 121,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 122,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 123,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 124,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 125,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 126,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 127,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 128,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 129,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 130,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 131,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 132,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 133,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 134,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 135,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 136,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 137,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 138,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 139,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 140,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 141,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 142,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 143,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 144,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 145,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 146,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 147,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 148,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 149,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 150,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 151,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 152,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 153,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 154,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 155,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 156,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 157,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 158,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 159,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 160,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 161,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 162,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 163,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 164,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 165,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 166,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 167,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 168,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 169,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 170,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 171,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 172,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 173,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 174,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 175,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 176,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 177,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 178,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 179,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 180,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 181,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 182,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 183,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 184,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 185,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 186,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 187,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 188,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 189,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 190,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 191,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 192,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 193,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 194,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 195,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 196,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 197,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 198,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 199,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 200,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 201,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 202,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 203,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 204,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 205,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 206,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 207,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 208,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 209,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 210,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 211,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 212,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 213,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 214,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 215,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 216,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 217,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 218,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 219,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 220,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 221,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 222,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 223,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 224,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 225,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 226,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 227,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 228,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 229,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 230,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 231,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 232,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 233,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 234,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 235,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 236,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 237,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 238,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 239,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 240,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 241,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 242,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 243,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 244,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 245,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 246,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 247,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 248,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 249,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 250,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 251,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 252,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 253,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 254,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 255,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 256,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 257,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 258,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 259,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 260,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 261,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 262,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 263,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 264,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 265,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 266,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 267,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 268,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 269,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 270,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 271,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 272,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 273,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 274,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 275,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 276,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 277,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 278,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 279,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 280,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 281,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 282,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 283,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 284,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 285,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 286,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 287,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 288,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 289,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 290,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 291,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 292,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 293,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 294,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 295,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 296,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 297,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 298,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 299,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 300,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 301,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 302,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 303,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 304,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 305,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 306,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 307,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 308,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 309,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 310,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 311,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 312,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 313,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 314,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 315,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 316,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 317,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 318,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 319,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 320,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 321,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 322,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 323,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 324,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 325,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 326,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 327,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 328,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 329,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 330,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 331,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 332,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 333,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 334,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 335,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 336,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 337,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 338,
+     "p": {
+      "real": 1.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 339,
+     "p": {
+      "real": 2.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 340,
+     "p": {
+      "real": 3.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 341,
+     "p": {
+      "real": 0.0
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "no_field",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "fields": [],
+   "features": [
+    {
+     "fid": 1,
+     "p": {},
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {},
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {},
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {},
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {},
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "point",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "Point",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    1.0000000000000568,
+    2.000000000000057,
+    1.0000000000000568,
+    2.000000000000057
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "POINT (1.0000000000000568 2.0000000000000568)",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "POINT (1.0000000000000568 2.0000000000000568)",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "POINT (1.0000000000000568 2.0000000000000568)",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "POINT (1.0000000000000568 2.0000000000000568)",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "POINT (1.0000000000000568 2.0000000000000568)",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "multipoint",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiPoint",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    1.0000000000000568,
+    2.000000000000057,
+    3.000000000000057,
+    4.000000000000057
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOINT ((1.0000000000000568 2.0000000000000568),(3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOINT ((1.0000000000000568 2.0000000000000568),(3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOINT ((1.0000000000000568 2.0000000000000568),(3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOINT ((1.0000000000000568 2.0000000000000568),(3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOINT ((1.0000000000000568 2.0000000000000568),(3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "linestring",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiLineString",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    1.0000000000000568,
+    2.000000000000057,
+    3.000000000000057,
+    4.000000000000057
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING ((1.0000000000000568 2.0000000000000568,3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING ((1.0000000000000568 2.0000000000000568,3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING ((1.0000000000000568 2.0000000000000568,3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING ((1.0000000000000568 2.0000000000000568,3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING ((1.0000000000000568 2.0000000000000568,3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "multilinestring",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiLineString",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    1.0000000000000568,
+    2.000000000000057,
+    3.000000000000057,
+    4.000000000000057
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING ((1.0000000000000568 2.0000000000000568,3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING ((1.0000000000000568 2.0000000000000568,3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING ((1.0000000000000568 2.0000000000000568,3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING ((1.0000000000000568 2.0000000000000568,3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING ((1.0000000000000568 2.0000000000000568,3.0000000000000568 4.0000000000000568))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "polygon",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiPolygon",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    5.684341886080802e-14,
+    5.684341886080802e-14,
+    1.0000000000000568,
+    1.0000000000000568
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Area",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON (((0.00000000000005684 0.00000000000005684,0.00000000000005684 1.0000000000000568,1.0000000000000568 1.0000000000000568,1.0000000000000568 0.00000000000005684,0.00000000000005684 0.00000000000005684)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON (((0.00000000000005684 0.00000000000005684,0.00000000000005684 1.0000000000000568,1.0000000000000568 1.0000000000000568,1.0000000000000568 0.00000000000005684,0.00000000000005684 0.00000000000005684)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON (((0.00000000000005684 0.00000000000005684,0.00000000000005684 1.0000000000000568,1.0000000000000568 1.0000000000000568,1.0000000000000568 0.00000000000005684,0.00000000000005684 0.00000000000005684)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON (((0.00000000000005684 0.00000000000005684,0.00000000000005684 1.0000000000000568,1.0000000000000568 1.0000000000000568,1.0000000000000568 0.00000000000005684,0.00000000000005684 0.00000000000005684)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON (((0.00000000000005684 0.00000000000005684,0.00000000000005684 1.0000000000000568,1.0000000000000568 1.0000000000000568,1.0000000000000568 0.00000000000005684,0.00000000000005684 0.00000000000005684)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "multipolygon",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiPolygon",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    5.684341886080802e-14,
+    5.684341886080802e-14,
+    3.000000000000057,
+    1.0000000000000568
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Area",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "SHAPE_Area": 1.75,
+      "SHAPE_Length": 10.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON (((0.00000000000005684 0.00000000000005684,0.00000000000005684 1.0000000000000568,1.0000000000000568 1.0000000000000568,1.0000000000000568 0.00000000000005684,0.00000000000005684 0.00000000000005684),(0.25000000000005684 0.25000000000005684,0.75000000000005684 0.25000000000005684,0.75000000000005684 0.75000000000005684,0.25000000000005684 0.75000000000005684,0.25000000000005684 0.25000000000005684)),((2.0000000000000568 0.00000000000005684,2.0000000000000568 1.0000000000000568,3.0000000000000568 1.0000000000000568,3.0000000000000568 0.00000000000005684,2.0000000000000568 0.00000000000005684)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "SHAPE_Area": 1.75,
+      "SHAPE_Length": 10.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON (((0.00000000000005684 0.00000000000005684,0.00000000000005684 1.0000000000000568,1.0000000000000568 1.0000000000000568,1.0000000000000568 0.00000000000005684,0.00000000000005684 0.00000000000005684),(0.25000000000005684 0.25000000000005684,0.75000000000005684 0.25000000000005684,0.75000000000005684 0.75000000000005684,0.25000000000005684 0.75000000000005684,0.25000000000005684 0.25000000000005684)),((2.0000000000000568 0.00000000000005684,2.0000000000000568 1.0000000000000568,3.0000000000000568 1.0000000000000568,3.0000000000000568 0.00000000000005684,2.0000000000000568 0.00000000000005684)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "SHAPE_Area": 1.75,
+      "SHAPE_Length": 10.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON (((0.00000000000005684 0.00000000000005684,0.00000000000005684 1.0000000000000568,1.0000000000000568 1.0000000000000568,1.0000000000000568 0.00000000000005684,0.00000000000005684 0.00000000000005684),(0.25000000000005684 0.25000000000005684,0.75000000000005684 0.25000000000005684,0.75000000000005684 0.75000000000005684,0.25000000000005684 0.75000000000005684,0.25000000000005684 0.25000000000005684)),((2.0000000000000568 0.00000000000005684,2.0000000000000568 1.0000000000000568,3.0000000000000568 1.0000000000000568,3.0000000000000568 0.00000000000005684,2.0000000000000568 0.00000000000005684)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "SHAPE_Area": 1.75,
+      "SHAPE_Length": 10.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON (((0.00000000000005684 0.00000000000005684,0.00000000000005684 1.0000000000000568,1.0000000000000568 1.0000000000000568,1.0000000000000568 0.00000000000005684,0.00000000000005684 0.00000000000005684),(0.25000000000005684 0.25000000000005684,0.75000000000005684 0.25000000000005684,0.75000000000005684 0.75000000000005684,0.25000000000005684 0.75000000000005684,0.25000000000005684 0.25000000000005684)),((2.0000000000000568 0.00000000000005684,2.0000000000000568 1.0000000000000568,3.0000000000000568 1.0000000000000568,3.0000000000000568 0.00000000000005684,2.0000000000000568 0.00000000000005684)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "SHAPE_Area": 1.75,
+      "SHAPE_Length": 10.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON (((0.00000000000005684 0.00000000000005684,0.00000000000005684 1.0000000000000568,1.0000000000000568 1.0000000000000568,1.0000000000000568 0.00000000000005684,0.00000000000005684 0.00000000000005684),(0.25000000000005684 0.25000000000005684,0.75000000000005684 0.25000000000005684,0.75000000000005684 0.75000000000005684,0.25000000000005684 0.75000000000005684,0.25000000000005684 0.25000000000005684)),((2.0000000000000568 0.00000000000005684,2.0000000000000568 1.0000000000000568,3.0000000000000568 1.0000000000000568,3.0000000000000568 0.00000000000005684,2.0000000000000568 0.00000000000005684)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "point25D",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "PointZ",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    1.0000000000000568,
+    2.000000000000057,
+    1.0000000000000568,
+    2.000000000000057
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "POINT Z (1.0000000000000568 2.0000000000000568 3)",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "POINT Z (1.0000000000000568 2.0000000000000568 3)",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "POINT Z (1.0000000000000568 2.0000000000000568 3)",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "POINT Z (1.0000000000000568 2.0000000000000568 3)",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "POINT Z (1.0000000000000568 2.0000000000000568 3)",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "multipoint25D",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiPointZ",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    1.0000000000000568,
+    2.000000000000057,
+    3.000000000000057,
+    4.000000000000057
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOINT Z ((1.0000000000000568 2.0000000000000568 -10),(3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOINT Z ((1.0000000000000568 2.0000000000000568 -10),(3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOINT Z ((1.0000000000000568 2.0000000000000568 -10),(3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOINT Z ((1.0000000000000568 2.0000000000000568 -10),(3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOINT Z ((1.0000000000000568 2.0000000000000568 -10),(3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "linestring25D",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiLineStringZ",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    1.0000000000000568,
+    2.000000000000057,
+    3.000000000000057,
+    4.000000000000057
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING Z ((1.0000000000000568 2.0000000000000568 -10,3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING Z ((1.0000000000000568 2.0000000000000568 -10,3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING Z ((1.0000000000000568 2.0000000000000568 -10,3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING Z ((1.0000000000000568 2.0000000000000568 -10,3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING Z ((1.0000000000000568 2.0000000000000568 -10,3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "multilinestring25D",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiLineStringZ",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    1.0000000000000568,
+    2.000000000000057,
+    3.000000000000057,
+    4.000000000000057
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING Z ((1.0000000000000568 2.0000000000000568 -10,3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING Z ((1.0000000000000568 2.0000000000000568 -10,3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING Z ((1.0000000000000568 2.0000000000000568 -10,3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING Z ((1.0000000000000568 2.0000000000000568 -10,3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "SHAPE_Length": 2.8284271247461903,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTILINESTRING Z ((1.0000000000000568 2.0000000000000568 -10,3.0000000000000568 4.0000000000000568 -20))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "polygon25D",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiPolygonZ",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    5.684341886080802e-14,
+    5.684341886080802e-14,
+    1.0000000000000568,
+    1.0000000000000568
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Area",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON Z (((0.00000000000005684 0.00000000000005684 -10,0.00000000000005684 1.0000000000000568 -10,1.0000000000000568 1.0000000000000568 -10,1.0000000000000568 0.00000000000005684 -10,0.00000000000005684 0.00000000000005684 -10)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON Z (((0.00000000000005684 0.00000000000005684 -10,0.00000000000005684 1.0000000000000568 -10,1.0000000000000568 1.0000000000000568 -10,1.0000000000000568 0.00000000000005684 -10,0.00000000000005684 0.00000000000005684 -10)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON Z (((0.00000000000005684 0.00000000000005684 -10,0.00000000000005684 1.0000000000000568 -10,1.0000000000000568 1.0000000000000568 -10,1.0000000000000568 0.00000000000005684 -10,0.00000000000005684 0.00000000000005684 -10)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON Z (((0.00000000000005684 0.00000000000005684 -10,0.00000000000005684 1.0000000000000568 -10,1.0000000000000568 1.0000000000000568 -10,1.0000000000000568 0.00000000000005684 -10,0.00000000000005684 0.00000000000005684 -10)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON Z (((0.00000000000005684 0.00000000000005684 -10,0.00000000000005684 1.0000000000000568 -10,1.0000000000000568 1.0000000000000568 -10,1.0000000000000568 0.00000000000005684 -10,0.00000000000005684 0.00000000000005684 -10)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "multipolygon25D",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiPolygonZ",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    5.684341886080802e-14,
+    5.684341886080802e-14,
+    1.0000000000000568,
+    1.0000000000000568
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Area",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON Z (((0.00000000000005684 0.00000000000005684 -10,0.00000000000005684 1.0000000000000568 -10,1.0000000000000568 1.0000000000000568 -10,1.0000000000000568 0.00000000000005684 -10,0.00000000000005684 0.00000000000005684 -10)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON Z (((0.00000000000005684 0.00000000000005684 -10,0.00000000000005684 1.0000000000000568 -10,1.0000000000000568 1.0000000000000568 -10,1.0000000000000568 0.00000000000005684 -10,0.00000000000005684 0.00000000000005684 -10)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON Z (((0.00000000000005684 0.00000000000005684 -10,0.00000000000005684 1.0000000000000568 -10,1.0000000000000568 1.0000000000000568 -10,1.0000000000000568 0.00000000000005684 -10,0.00000000000005684 0.00000000000005684 -10)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON Z (((0.00000000000005684 0.00000000000005684 -10,0.00000000000005684 1.0000000000000568 -10,1.0000000000000568 1.0000000000000568 -10,1.0000000000000568 0.00000000000005684 -10,0.00000000000005684 0.00000000000005684 -10)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "MULTIPOLYGON Z (((0.00000000000005684 0.00000000000005684 -10,0.00000000000005684 1.0000000000000568 -10,1.0000000000000568 1.0000000000000568 -10,1.0000000000000568 0.00000000000005684 -10,0.00000000000005684 0.00000000000005684 -10)))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "multipatch",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "GeometryCollectionZ",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    5.684341886080802e-14,
+    -0.9999999999999432,
+    101.00000000000006,
+    1.0000000000000568
+   ],
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "GEOMETRYCOLLECTION Z (TIN Z (((0.00000000000005684 0.00000000000005684 0,0.00000000000005684 1.0000000000000568 0,1.0000000000000568 0.00000000000005684 0,0.00000000000005684 0.00000000000005684 0)),((0.00000000000005684 1.0000000000000568 0,1.0000000000000568 0.00000000000005684 0,1.0000000000000568 1.0000000000000568 0,0.00000000000005684 1.0000000000000568 0))),TIN Z (((10.000000000000057 0.00000000000005684 0,10.000000000000057 1.0000000000000568 0,11.000000000000057 0.00000000000005684 0,10.000000000000057 0.00000000000005684 0)),((10.000000000000057 0.00000000000005684 0,11.000000000000057 0.00000000000005684 0,10.000000000000057 -0.99999999999994316 0,10.000000000000057 0.00000000000005684 0))),TIN Z (((5.0000000000000568 0.00000000000005684 0,5.0000000000000568 1.0000000000000568 0,6.0000000000000568 0.00000000000005684 0,5.0000000000000568 0.00000000000005684 0))),MULTIPOLYGON Z (((100.00000000000006 0.00000000000005684 0,100.00000000000006 1.0000000000000568 0,101.00000000000006 1.0000000000000568 0,101.00000000000006 0.00000000000005684 0,100.00000000000006 0.00000000000005684 0),(100.25000000000006 0.25000000000005684 0,100.75000000000006 0.25000000000005684 0,100.75000000000006 0.75000000000005684 0,100.75000000000006 0.25000000000005684 0,100.25000000000006 0.25000000000005684 0))))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "GEOMETRYCOLLECTION Z (TIN Z (((0.00000000000005684 0.00000000000005684 0,0.00000000000005684 1.0000000000000568 0,1.0000000000000568 0.00000000000005684 0,0.00000000000005684 0.00000000000005684 0)),((0.00000000000005684 1.0000000000000568 0,1.0000000000000568 0.00000000000005684 0,1.0000000000000568 1.0000000000000568 0,0.00000000000005684 1.0000000000000568 0))),TIN Z (((10.000000000000057 0.00000000000005684 0,10.000000000000057 1.0000000000000568 0,11.000000000000057 0.00000000000005684 0,10.000000000000057 0.00000000000005684 0)),((10.000000000000057 0.00000000000005684 0,11.000000000000057 0.00000000000005684 0,10.000000000000057 -0.99999999999994316 0,10.000000000000057 0.00000000000005684 0))),TIN Z (((5.0000000000000568 0.00000000000005684 0,5.0000000000000568 1.0000000000000568 0,6.0000000000000568 0.00000000000005684 0,5.0000000000000568 0.00000000000005684 0))),MULTIPOLYGON Z (((100.00000000000006 0.00000000000005684 0,100.00000000000006 1.0000000000000568 0,101.00000000000006 1.0000000000000568 0,101.00000000000006 0.00000000000005684 0,100.00000000000006 0.00000000000005684 0),(100.25000000000006 0.25000000000005684 0,100.75000000000006 0.25000000000005684 0,100.75000000000006 0.75000000000005684 0,100.75000000000006 0.25000000000005684 0,100.25000000000006 0.25000000000005684 0))))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "GEOMETRYCOLLECTION Z (TIN Z (((0.00000000000005684 0.00000000000005684 0,0.00000000000005684 1.0000000000000568 0,1.0000000000000568 0.00000000000005684 0,0.00000000000005684 0.00000000000005684 0)),((0.00000000000005684 1.0000000000000568 0,1.0000000000000568 0.00000000000005684 0,1.0000000000000568 1.0000000000000568 0,0.00000000000005684 1.0000000000000568 0))),TIN Z (((10.000000000000057 0.00000000000005684 0,10.000000000000057 1.0000000000000568 0,11.000000000000057 0.00000000000005684 0,10.000000000000057 0.00000000000005684 0)),((10.000000000000057 0.00000000000005684 0,11.000000000000057 0.00000000000005684 0,10.000000000000057 -0.99999999999994316 0,10.000000000000057 0.00000000000005684 0))),TIN Z (((5.0000000000000568 0.00000000000005684 0,5.0000000000000568 1.0000000000000568 0,6.0000000000000568 0.00000000000005684 0,5.0000000000000568 0.00000000000005684 0))),MULTIPOLYGON Z (((100.00000000000006 0.00000000000005684 0,100.00000000000006 1.0000000000000568 0,101.00000000000006 1.0000000000000568 0,101.00000000000006 0.00000000000005684 0,100.00000000000006 0.00000000000005684 0),(100.25000000000006 0.25000000000005684 0,100.75000000000006 0.25000000000005684 0,100.75000000000006 0.75000000000005684 0,100.75000000000006 0.25000000000005684 0,100.25000000000006 0.25000000000005684 0))))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "GEOMETRYCOLLECTION Z (TIN Z (((0.00000000000005684 0.00000000000005684 0,0.00000000000005684 1.0000000000000568 0,1.0000000000000568 0.00000000000005684 0,0.00000000000005684 0.00000000000005684 0)),((0.00000000000005684 1.0000000000000568 0,1.0000000000000568 0.00000000000005684 0,1.0000000000000568 1.0000000000000568 0,0.00000000000005684 1.0000000000000568 0))),TIN Z (((10.000000000000057 0.00000000000005684 0,10.000000000000057 1.0000000000000568 0,11.000000000000057 0.00000000000005684 0,10.000000000000057 0.00000000000005684 0)),((10.000000000000057 0.00000000000005684 0,11.000000000000057 0.00000000000005684 0,10.000000000000057 -0.99999999999994316 0,10.000000000000057 0.00000000000005684 0))),TIN Z (((5.0000000000000568 0.00000000000005684 0,5.0000000000000568 1.0000000000000568 0,6.0000000000000568 0.00000000000005684 0,5.0000000000000568 0.00000000000005684 0))),MULTIPOLYGON Z (((100.00000000000006 0.00000000000005684 0,100.00000000000006 1.0000000000000568 0,101.00000000000006 1.0000000000000568 0,101.00000000000006 0.00000000000005684 0,100.00000000000006 0.00000000000005684 0),(100.25000000000006 0.25000000000005684 0,100.75000000000006 0.25000000000005684 0,100.75000000000006 0.75000000000005684 0,100.75000000000006 0.25000000000005684 0,100.25000000000006 0.25000000000005684 0))))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": "GEOMETRYCOLLECTION Z (TIN Z (((0.00000000000005684 0.00000000000005684 0,0.00000000000005684 1.0000000000000568 0,1.0000000000000568 0.00000000000005684 0,0.00000000000005684 0.00000000000005684 0)),((0.00000000000005684 1.0000000000000568 0,1.0000000000000568 0.00000000000005684 0,1.0000000000000568 1.0000000000000568 0,0.00000000000005684 1.0000000000000568 0))),TIN Z (((10.000000000000057 0.00000000000005684 0,10.000000000000057 1.0000000000000568 0,11.000000000000057 0.00000000000005684 0,10.000000000000057 0.00000000000005684 0)),((10.000000000000057 0.00000000000005684 0,11.000000000000057 0.00000000000005684 0,10.000000000000057 -0.99999999999994316 0,10.000000000000057 0.00000000000005684 0))),TIN Z (((5.0000000000000568 0.00000000000005684 0,5.0000000000000568 1.0000000000000568 0,6.0000000000000568 0.00000000000005684 0,5.0000000000000568 0.00000000000005684 0))),MULTIPOLYGON Z (((100.00000000000006 0.00000000000005684 0,100.00000000000006 1.0000000000000568 0,101.00000000000006 1.0000000000000568 0,101.00000000000006 0.00000000000005684 0,100.00000000000006 0.00000000000005684 0),(100.25000000000006 0.25000000000005684 0,100.75000000000006 0.25000000000005684 0,100.75000000000006 0.75000000000005684 0,100.75000000000006 0.25000000000005684 0,100.25000000000006 0.25000000000005684 0))))",
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "null_polygon",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiPolygon",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Area",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "SHAPE_Area": 0.0,
+      "SHAPE_Length": 0.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "SHAPE_Area": 0.0,
+      "SHAPE_Length": 0.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "SHAPE_Area": 0.0,
+      "SHAPE_Length": 0.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "SHAPE_Area": 0.0,
+      "SHAPE_Length": 0.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "SHAPE_Area": 0.0,
+      "SHAPE_Length": 0.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "empty_polygon",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiPolygon",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Area",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "SHAPE_Area": 0.0,
+      "SHAPE_Length": 0.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "SHAPE_Area": 0.0,
+      "SHAPE_Length": 0.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "SHAPE_Area": 0.0,
+      "SHAPE_Length": 0.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "SHAPE_Area": 0.0,
+      "SHAPE_Length": 0.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "SHAPE_Area": 0.0,
+      "SHAPE_Length": 0.0,
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "empty_multipoint",
+   "feature_count": 5,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiPoint",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "srs_authority": "EPSG",
+   "srs_code": "4326",
+   "fields": [
+    {
+     "name": "id",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "smallint",
+     "type": "Integer",
+     "subType": "Int16",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "float",
+     "type": "Real",
+     "subType": "Float32",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "real",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "adate",
+     "type": "DateTime",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "guid",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "xml",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "nullint",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "binary2",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 1,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 2,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 2,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 3,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 3,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 4,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 4,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    },
+    {
+     "fid": 5,
+     "p": {
+      "adate": "2013/12/26 12:34:56",
+      "float": 1.5,
+      "guid": "{12345678-9ABC-DEF0-1234-567890ABCDEF}",
+      "id": 5,
+      "int": 123,
+      "nullint": null,
+      "real": 4.56,
+      "smallint": -13,
+      "str": "foo_é"
+     },
+     "wkt": null,
+     "bin": {
+      "binary": "00FF7F",
+      "binary2": "123456",
+      "xml": "3C666F6F3E3C2F666F6F3E"
+     }
+    }
+   ]
+  },
+  {
+   "name": "hole",
+   "feature_count": 12,
+   "fid_column": "OBJECTID",
+   "geom_type": "Point",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "fields": [
+    {
+     "name": "str",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int0",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "str2",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int1",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int2",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int3",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int4",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int5",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int6",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int7",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "int8",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 2,
+     "p": {
+      "int0": null,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": "fid2",
+      "str2": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "int0": null,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": "fid3",
+      "str2": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "int0": 4,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": "fid4",
+      "str2": "                                            "
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "int0": 5,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": "fid5",
+      "str2": "                                            "
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "int0": 6,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": "fid6",
+      "str2": "                                            "
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "int0": 7,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": "fid7",
+      "str2": "                                            "
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "int0": 8,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": "fid8",
+      "str2": "                                            "
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "int0": 9,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": "fid9",
+      "str2": "                                            "
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "int0": 10,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": "fid10",
+      "str2": "                                            "
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "int0": 11,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": "fid11",
+      "str2": "                                            "
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "int0": null,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": null,
+      "str2": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "int0": null,
+      "int1": null,
+      "int2": null,
+      "int3": null,
+      "int4": null,
+      "int5": null,
+      "int6": null,
+      "int7": null,
+      "int8": null,
+      "str": "fid13",
+      "str2": null
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "several_polygons",
+   "feature_count": 9,
+   "fid_column": "OBJECTID",
+   "geom_type": "MultiPolygon",
+   "geom_field": "SHAPE",
+   "geom_nullable": true,
+   "extent": [
+    0,
+    0,
+    5,
+    5
+   ],
+   "fields": [
+    {
+     "name": "SHAPE_Length",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SHAPE_Area",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0
+     },
+     "wkt": "MULTIPOLYGON (((0 0,0 1,1 1,1 0,0 0)))"
+    },
+    {
+     "fid": 2,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0
+     },
+     "wkt": "MULTIPOLYGON (((0 2,0 3,1 3,1 2,0 2)))"
+    },
+    {
+     "fid": 3,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0
+     },
+     "wkt": "MULTIPOLYGON (((0 4,0 5,1 5,1 4,0 4)))"
+    },
+    {
+     "fid": 4,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0
+     },
+     "wkt": "MULTIPOLYGON (((2 0,2 1,3 1,3 0,2 0)))"
+    },
+    {
+     "fid": 5,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0
+     },
+     "wkt": "MULTIPOLYGON (((2 2,2 3,3 3,3 2,2 2)))"
+    },
+    {
+     "fid": 6,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0
+     },
+     "wkt": "MULTIPOLYGON (((2 4,2 5,3 5,3 4,2 4)))"
+    },
+    {
+     "fid": 7,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0
+     },
+     "wkt": "MULTIPOLYGON (((4 0,4 1,5 1,5 0,4 0)))"
+    },
+    {
+     "fid": 8,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0
+     },
+     "wkt": "MULTIPOLYGON (((4 2,4 3,5 3,5 2,4 2)))"
+    },
+    {
+     "fid": 9,
+     "p": {
+      "SHAPE_Area": 1.0,
+      "SHAPE_Length": 4.0
+     },
+     "wkt": "MULTIPOLYGON (((4 4,4 5,5 5,5 4,4 4)))"
+    }
+   ]
+  },
+  {
+   "name": "testnotnullable",
+   "feature_count": 0,
+   "fid_column": "OBJECTID",
+   "geom_type": "Point",
+   "geom_field": "SHAPE",
+   "geom_nullable": false,
+   "fields": [
+    {
+     "name": "field_not_nullable",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "field_nullable",
+     "type": "String",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": []
+  },
+  {
+   "name": "GDB_DBTune",
+   "feature_count": 15,
+   "fid_column": "",
+   "fields": [
+    {
+     "name": "Keyword",
+     "type": "String",
+     "width": 32,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ParameterName",
+     "type": "String",
+     "width": 32,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ConfigString",
+     "type": "String",
+     "width": 2048,
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "ConfigString": "The default datafile configuration.",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "ConfigString": "UTF8",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "CHARACTER_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "ConfigString": "Compressed",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "GEOMETRY_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "ConfigString": "InLine",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "GEOMETRY_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "ConfigString": "InLine",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "BLOB_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "ConfigString": "1TB",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "MAX_FILE_SIZE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "ConfigString": "InLine",
+      "Keyword": "DEFAULTS",
+      "ParameterName": "RASTER_STORAGE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "ConfigString": "The UTF16 text format configuration.",
+      "Keyword": "TEXT_UTF16",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "ConfigString": "UTF16",
+      "Keyword": "TEXT_UTF16",
+      "ParameterName": "CHARACTER_FORMAT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "ConfigString": "The 4GB maximum datafile size configuration.",
+      "Keyword": "MAX_FILE_SIZE_4GB",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "ConfigString": "4GB",
+      "Keyword": "MAX_FILE_SIZE_4GB",
+      "ParameterName": "MAX_FILE_SIZE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "ConfigString": "The 256TB maximum datafile size configuration.",
+      "Keyword": "MAX_FILE_SIZE_256TB",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "ConfigString": "256TB",
+      "Keyword": "MAX_FILE_SIZE_256TB",
+      "ParameterName": "MAX_FILE_SIZE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "ConfigString": "The Uncompressed Geometry configuration.",
+      "Keyword": "GEOMETRY_UNCOMPRESSED",
+      "ParameterName": "UI_TEXT"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 15,
+     "p": {
+      "ConfigString": "Uncompressed",
+      "Keyword": "GEOMETRY_UNCOMPRESSED",
+      "ParameterName": "GEOMETRY_FORMAT"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_FeatureClasses",
+   "feature_count": 19,
+   "fid_column": "",
+   "fields": [
+    {
+     "name": "ObjectClassID",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FeatureType",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "GeometryType",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ShapeField",
+     "type": "String",
+     "width": 64,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "GeomNetworkID",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "GraphID",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 1,
+      "GraphID": null,
+      "ObjectClassID": 4,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 2,
+      "GraphID": null,
+      "ObjectClassID": 5,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 3,
+      "GraphID": null,
+      "ObjectClassID": 6,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 3,
+      "GraphID": null,
+      "ObjectClassID": 7,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 4,
+      "GraphID": null,
+      "ObjectClassID": 8,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 4,
+      "GraphID": null,
+      "ObjectClassID": 9,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 1,
+      "GraphID": null,
+      "ObjectClassID": 10,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 2,
+      "GraphID": null,
+      "ObjectClassID": 11,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 3,
+      "GraphID": null,
+      "ObjectClassID": 12,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 3,
+      "GraphID": null,
+      "ObjectClassID": 13,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 4,
+      "GraphID": null,
+      "ObjectClassID": 14,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 4,
+      "GraphID": null,
+      "ObjectClassID": 15,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 9,
+      "GraphID": null,
+      "ObjectClassID": 16,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 4,
+      "GraphID": null,
+      "ObjectClassID": 17,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 15,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 4,
+      "GraphID": null,
+      "ObjectClassID": 18,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 16,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 2,
+      "GraphID": null,
+      "ObjectClassID": 19,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 17,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 1,
+      "GraphID": null,
+      "ObjectClassID": 20,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 18,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 4,
+      "GraphID": null,
+      "ObjectClassID": 21,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 19,
+     "p": {
+      "FeatureType": 1,
+      "GeomNetworkID": null,
+      "GeometryType": 1,
+      "GraphID": null,
+      "ObjectClassID": 22,
+      "ShapeField": "SHAPE"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_FeatureDataset",
+   "feature_count": 0,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "DatabaseName",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Owner",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SRID",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": []
+  },
+  {
+   "name": "GDB_FieldInfo",
+   "feature_count": 59,
+   "fid_column": "",
+   "fields": [
+    {
+     "name": "ClassID",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FieldName",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "AliasName",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ModelName",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DefaultDomainName",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DefaultValueString",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DefaultValueNumber",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "IsRequired",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "IsSubtypeFixed",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "IsEditable",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 1,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 2,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 3,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 4,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 4,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 5,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 5,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 6,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 6,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "AliasName": "SHAPE_Length",
+      "ClassID": 6,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Length",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Length"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 7,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 7,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "AliasName": "SHAPE_Length",
+      "ClassID": 7,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Length",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Length"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 8,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 15,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 8,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 16,
+     "p": {
+      "AliasName": "SHAPE_Length",
+      "ClassID": 8,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Length",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Length"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 17,
+     "p": {
+      "AliasName": "SHAPE_Area",
+      "ClassID": 8,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Area",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Area"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 18,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 9,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 19,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 9,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 20,
+     "p": {
+      "AliasName": "SHAPE_Length",
+      "ClassID": 9,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Length",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Length"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 21,
+     "p": {
+      "AliasName": "SHAPE_Area",
+      "ClassID": 9,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Area",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Area"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 22,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 10,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 23,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 10,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 24,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 11,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 25,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 11,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 26,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 12,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 27,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 12,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 28,
+     "p": {
+      "AliasName": "SHAPE_Length",
+      "ClassID": 12,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Length",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Length"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 29,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 13,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 30,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 13,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 31,
+     "p": {
+      "AliasName": "SHAPE_Length",
+      "ClassID": 13,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Length",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Length"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 32,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 14,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 33,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 14,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 34,
+     "p": {
+      "AliasName": "SHAPE_Length",
+      "ClassID": 14,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Length",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Length"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 35,
+     "p": {
+      "AliasName": "SHAPE_Area",
+      "ClassID": 14,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Area",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Area"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 36,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 15,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 37,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 15,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 38,
+     "p": {
+      "AliasName": "SHAPE_Length",
+      "ClassID": 15,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Length",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Length"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 39,
+     "p": {
+      "AliasName": "SHAPE_Area",
+      "ClassID": 15,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Area",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Area"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 40,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 16,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 41,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 16,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 42,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 17,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 43,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 17,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 44,
+     "p": {
+      "AliasName": "SHAPE_Length",
+      "ClassID": 17,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Length",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Length"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 45,
+     "p": {
+      "AliasName": "SHAPE_Area",
+      "ClassID": 17,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Area",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Area"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 46,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 18,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 47,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 18,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 48,
+     "p": {
+      "AliasName": "SHAPE_Length",
+      "ClassID": 18,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Length",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Length"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 49,
+     "p": {
+      "AliasName": "SHAPE_Area",
+      "ClassID": 18,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Area",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Area"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 50,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 19,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 51,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 19,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 52,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 20,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 53,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 20,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 54,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 21,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 55,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 21,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 56,
+     "p": {
+      "AliasName": "SHAPE_Length",
+      "ClassID": 21,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Length",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Length"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 57,
+     "p": {
+      "AliasName": "SHAPE_Area",
+      "ClassID": 21,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE_Area",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE_Area"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 58,
+     "p": {
+      "AliasName": "SHAPE",
+      "ClassID": 22,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "SHAPE",
+      "IsEditable": 1,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "SHAPE"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 59,
+     "p": {
+      "AliasName": "OBJECTID",
+      "ClassID": 22,
+      "DefaultDomainName": null,
+      "DefaultValueNumber": null,
+      "DefaultValueString": null,
+      "FieldName": "OBJECTID",
+      "IsEditable": 0,
+      "IsRequired": 1,
+      "IsSubtypeFixed": 0,
+      "ModelName": "OBJECTID"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_ObjectClasses",
+   "feature_count": 22,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "DatabaseName",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Owner",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "AliasName",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ModelName",
+     "type": "String",
+     "width": 160,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "CLSID",
+     "type": "String",
+     "width": 38,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "EXTCLSID",
+     "type": "String",
+     "width": 38,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "EXTPROPS",
+     "type": "Binary",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "SubtypeField",
+     "type": "String",
+     "width": 64,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DatasetID",
+     "type": "Integer",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "AliasName": "none",
+      "CLSID": "{7A566981-C114-11D2-8A28-006097AFF44E}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "none",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "AliasName": "big_layer",
+      "CLSID": "{7A566981-C114-11D2-8A28-006097AFF44E}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "big_layer",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "AliasName": "no_field",
+      "CLSID": "{7A566981-C114-11D2-8A28-006097AFF44E}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "no_field",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "AliasName": "point",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "point",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "AliasName": "multipoint",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "multipoint",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "AliasName": "linestring",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "linestring",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "AliasName": "multilinestring",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "multilinestring",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "AliasName": "polygon",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "polygon",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "AliasName": "multipolygon",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "multipolygon",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "AliasName": "point25D",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "point25D",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "AliasName": "multipoint25D",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "multipoint25D",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "AliasName": "linestring25D",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "linestring25D",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "AliasName": "multilinestring25D",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "multilinestring25D",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "AliasName": "polygon25D",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "polygon25D",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 15,
+     "p": {
+      "AliasName": "multipolygon25D",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "multipolygon25D",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 16,
+     "p": {
+      "AliasName": "multipatch",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "multipatch",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 17,
+     "p": {
+      "AliasName": "null_polygon",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "null_polygon",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 18,
+     "p": {
+      "AliasName": "empty_polygon",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "empty_polygon",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 19,
+     "p": {
+      "AliasName": "empty_multipoint",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "empty_multipoint",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 20,
+     "p": {
+      "AliasName": "hole",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "hole",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 21,
+     "p": {
+      "AliasName": "several_polygons",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "several_polygons",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    },
+    {
+     "fid": 22,
+     "p": {
+      "AliasName": "testnotnullable",
+      "CLSID": "{52353152-891A-11D0-BEC6-00805F7C4268}",
+      "DatabaseName": null,
+      "DatasetID": null,
+      "EXTCLSID": null,
+      "EXTPROPS": null,
+      "ModelName": null,
+      "Name": "testnotnullable",
+      "Owner": null,
+      "SubtypeField": null
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_Release",
+   "feature_count": 1,
+   "fid_column": "",
+   "fields": [
+    {
+     "name": "Major",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Minor",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Bugfix",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "Bugfix": 0,
+      "Major": 2,
+      "Minor": 3
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_SpatialRefs",
+   "feature_count": 2,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "SRTEXT",
+     "type": "String",
+     "width": 2048,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseX",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseY",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "XYUnits",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseZ",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ZUnits",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FalseM",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "MUnits",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "XYTolerance",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "ZTolerance",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "MTolerance",
+     "type": "Real",
+     "nullable": true,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "FalseM": -100000.0,
+      "FalseX": -400.0,
+      "FalseY": -400.0,
+      "FalseZ": -100000.0,
+      "MTolerance": 0.001,
+      "MUnits": 10000.0,
+      "SRTEXT": "GEOGCS[\"GCS_WGS_1984\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]",
+      "XYTolerance": 8.983153e-09,
+      "XYUnits": 999999999.99999988,
+      "ZTolerance": 0.001,
+      "ZUnits": 10000.0
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "FalseM": null,
+      "FalseX": -2147483647.0,
+      "FalseY": -2147483647.0,
+      "FalseZ": -100000.0,
+      "MTolerance": null,
+      "MUnits": null,
+      "SRTEXT": "{B286C06B-0879-11D2-AACA-00C04FA33C20}",
+      "XYTolerance": 0.001,
+      "XYUnits": 10000.0,
+      "ZTolerance": 0.001,
+      "ZUnits": 10000.0
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_SystemCatalog",
+   "feature_count": 59,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "FileFormat",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DatasetGUID",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 1,
+     "p": {
+      "DatasetGUID": "{89BAD255-76E2-0323-1FB5-691409A8FE8C}",
+      "FileFormat": 0,
+      "Name": "GDB_SystemCatalog"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 2,
+     "p": {
+      "DatasetGUID": "{03C22857-CF95-0997-38ED-CBC04E4EF53B}",
+      "FileFormat": 0,
+      "Name": "GDB_DBTune"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "DatasetGUID": "{AC5731CB-59AA-020D-003C-4C552CB66128}",
+      "FileFormat": 0,
+      "Name": "GDB_SpatialRefs"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "DatasetGUID": "{873ADB68-FA42-0B9D-0BFC-098078D048C3}",
+      "FileFormat": 0,
+      "Name": "GDB_Release"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "DatasetGUID": "{194FFDA9-C959-0D24-31DB-433AE3D32360}",
+      "FileFormat": 0,
+      "Name": "GDB_FeatureDataset"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "DatasetGUID": "{B4B6FBE0-1185-0D29-370E-2ED2E8ECB8E7}",
+      "FileFormat": 0,
+      "Name": "GDB_ObjectClasses"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "DatasetGUID": "{406B0958-AEA0-02AC-27B1-5070295245C8}",
+      "FileFormat": 0,
+      "Name": "GDB_FeatureClasses"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "DatasetGUID": "{F8A0135F-0910-085D-30AB-BB1A9BE05C8D}",
+      "FileFormat": 0,
+      "Name": "GDB_FieldInfo"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "DatasetGUID": "{3EF9933F-48D6-05CA-22DE-49B13B3F08F4}",
+      "FileFormat": 2,
+      "Name": "GDB_RelClasses"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "DatasetGUID": "{FA6745C7-F30D-0984-2741-2A0DF597D6C2}",
+      "FileFormat": 2,
+      "Name": "GDB_GeomNetworks"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "DatasetGUID": "{B2800700-FA69-089A-0827-91A4CB0EEF56}",
+      "FileFormat": 2,
+      "Name": "GDB_Networks"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "DatasetGUID": "{C70A57AB-4548-0589-2824-9021AD3BCCAB}",
+      "FileFormat": 2,
+      "Name": "GDB_NetClasses"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "DatasetGUID": "{198AD06B-566E-07AD-3942-90060CD87B6E}",
+      "FileFormat": 2,
+      "Name": "GDB_NetWeights"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "DatasetGUID": "{2982EC16-058E-00C3-2F06-A52ADBDE3075}",
+      "FileFormat": 2,
+      "Name": "GDB_NetWeightAsocs"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 15,
+     "p": {
+      "DatasetGUID": "{D235EB66-B4AE-0077-347D-882460B367F7}",
+      "FileFormat": 2,
+      "Name": "GDB_ValidRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 16,
+     "p": {
+      "DatasetGUID": "{B3EEE0F1-9BCC-0A93-0C8D-B3E3CA6839A2}",
+      "FileFormat": 2,
+      "Name": "GDB_AttrRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 17,
+     "p": {
+      "DatasetGUID": "{76625EFE-0B84-0F81-34D0-74E728BC9584}",
+      "FileFormat": 2,
+      "Name": "GDB_RelRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 18,
+     "p": {
+      "DatasetGUID": "{5AF52414-D0CE-06DE-2421-74DD9DD01A04}",
+      "FileFormat": 2,
+      "Name": "GDB_EdgeConnRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 19,
+     "p": {
+      "DatasetGUID": "{C66CD5E6-9C56-0753-3503-42C15F74A81D}",
+      "FileFormat": 2,
+      "Name": "GDB_JnConnRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 20,
+     "p": {
+      "DatasetGUID": "{7DFCD5FE-1098-020D-0ACA-005A740960E9}",
+      "FileFormat": 2,
+      "Name": "GDB_Topologies"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 21,
+     "p": {
+      "DatasetGUID": "{8BDD49FD-B20E-0E46-34C8-575BCF55ED47}",
+      "FileFormat": 2,
+      "Name": "GDB_TopoRules"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 22,
+     "p": {
+      "DatasetGUID": "{D201ABFB-DBF9-092B-2752-9C961601BC4A}",
+      "FileFormat": 2,
+      "Name": "GDB_TopoClasses"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 23,
+     "p": {
+      "DatasetGUID": "{4A260A91-AC4A-09C2-2C7C-B533EA3C16F4}",
+      "FileFormat": 2,
+      "Name": "GDB_DefaultValues"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 24,
+     "p": {
+      "DatasetGUID": "{92E88149-F8CC-049D-0355-5385052E76C0}",
+      "FileFormat": 2,
+      "Name": "GDB_Subtypes"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 25,
+     "p": {
+      "DatasetGUID": "{2300507E-E649-0C4F-2F49-97D8D2D87CA1}",
+      "FileFormat": 2,
+      "Name": "GDB_Domains"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 26,
+     "p": {
+      "DatasetGUID": "{8239C3D3-EDAB-082E-22AB-2FB17660A271}",
+      "FileFormat": 2,
+      "Name": "GDB_RangeDomains"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 27,
+     "p": {
+      "DatasetGUID": "{34644FAB-B461-0007-09EC-4E4C6AD1FA12}",
+      "FileFormat": 2,
+      "Name": "GDB_CodedDomains"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 28,
+     "p": {
+      "DatasetGUID": "{02E20705-FA03-0C73-0444-81F65422C7A1}",
+      "FileFormat": 0,
+      "Name": "GDB_UserMetadata"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 29,
+     "p": {
+      "DatasetGUID": "{29E91325-1AF6-0B48-374D-1CF22DB75803}",
+      "FileFormat": 2,
+      "Name": "GDB_Extensions"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 30,
+     "p": {
+      "DatasetGUID": "{14022D2B-8EDB-067B-10A2-72882C094FFF}",
+      "FileFormat": 2,
+      "Name": "GDB_AnnoSymbols"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 31,
+     "p": {
+      "DatasetGUID": "{B35DF19A-5DB8-0D8A-3A84-3F069C1FEF2B}",
+      "FileFormat": 2,
+      "Name": "GDB_Replicas"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 32,
+     "p": {
+      "DatasetGUID": "{656B7C79-2807-0075-1E6E-A916E9A2083F}",
+      "FileFormat": 2,
+      "Name": "GDB_ReplicasEx"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 33,
+     "p": {
+      "DatasetGUID": "{5FD4DFD5-9910-03D5-0579-A192F200AA6B}",
+      "FileFormat": 2,
+      "Name": "GDB_ReplicaDatasets"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 34,
+     "p": {
+      "DatasetGUID": "{1CD4DAFA-93E6-016C-2BE4-11150AFD27DE}",
+      "FileFormat": 2,
+      "Name": "GDB_Toolboxes"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 35,
+     "p": {
+      "DatasetGUID": "{5C140781-5389-0658-1D64-EB3D7C0F382B}",
+      "FileFormat": 2,
+      "Name": "GDB_RasterCatalogs"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 36,
+     "p": {
+      "DatasetGUID": "{7D0158F0-3376-0BA0-1DDB-2D8768BCE46F}",
+      "FileFormat": 2,
+      "Name": "GDB_ExtensionDatasets"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 37,
+     "p": {
+      "DatasetGUID": "{8B2E9147-C755-0A7D-101D-E19AA817C38B}",
+      "FileFormat": 2,
+      "Name": "GDB_ReplicaLog"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 38,
+     "p": {
+      "DatasetGUID": "{2FEE97C8-12E4-0F25-3B17-6E5F886F538A}",
+      "FileFormat": 0,
+      "Name": "none"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 39,
+     "p": {
+      "DatasetGUID": "{DA70B18D-7C88-0091-12C7-7451EC700E95}",
+      "FileFormat": 0,
+      "Name": "big_layer"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 40,
+     "p": {
+      "DatasetGUID": "{9BBD2732-0FCA-0F2D-0B67-331446078734}",
+      "FileFormat": 0,
+      "Name": "no_field"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 41,
+     "p": {
+      "DatasetGUID": "{2ED51B6D-FB6C-0BAA-068F-F05ABEA95E88}",
+      "FileFormat": 0,
+      "Name": "point"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 42,
+     "p": {
+      "DatasetGUID": "{B35BD515-8EF0-0E40-29D6-5B05D38506C3}",
+      "FileFormat": 0,
+      "Name": "multipoint"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 43,
+     "p": {
+      "DatasetGUID": "{88EDC9A5-A2AB-0A1B-1A86-FD945C83E90A}",
+      "FileFormat": 0,
+      "Name": "linestring"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 44,
+     "p": {
+      "DatasetGUID": "{CBA7D510-03A5-0C7F-2E2E-2FF0E7E240ED}",
+      "FileFormat": 0,
+      "Name": "multilinestring"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 45,
+     "p": {
+      "DatasetGUID": "{9E2D48E5-C0ED-08EB-2CB7-B4E87FB413B2}",
+      "FileFormat": 0,
+      "Name": "polygon"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 46,
+     "p": {
+      "DatasetGUID": "{A0617D7D-7F49-0E71-02E2-FFF8A15B8F16}",
+      "FileFormat": 0,
+      "Name": "multipolygon"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 47,
+     "p": {
+      "DatasetGUID": "{D135D6E6-E27B-0B3A-1CC5-521798C567C7}",
+      "FileFormat": 0,
+      "Name": "point25D"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 48,
+     "p": {
+      "DatasetGUID": "{01892413-6F4A-09F8-04AF-0B0132B754D6}",
+      "FileFormat": 0,
+      "Name": "multipoint25D"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 49,
+     "p": {
+      "DatasetGUID": "{797A11E9-E6BD-0501-32C6-863CBCE55F54}",
+      "FileFormat": 0,
+      "Name": "linestring25D"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 50,
+     "p": {
+      "DatasetGUID": "{E4378AB5-38FD-00CC-244E-2E5C87F11DF5}",
+      "FileFormat": 0,
+      "Name": "multilinestring25D"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 51,
+     "p": {
+      "DatasetGUID": "{4A45B98E-103E-050E-0794-7FD9BC6C791C}",
+      "FileFormat": 0,
+      "Name": "polygon25D"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 52,
+     "p": {
+      "DatasetGUID": "{94D5DA3F-D389-004B-3877-7D3ED779E831}",
+      "FileFormat": 0,
+      "Name": "multipolygon25D"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 53,
+     "p": {
+      "DatasetGUID": "{ECCFCC9C-8B2B-0984-34CC-3FAD3056ACE9}",
+      "FileFormat": 0,
+      "Name": "multipatch"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 54,
+     "p": {
+      "DatasetGUID": "{FCE177B9-9CA9-0A66-24EB-08977EFEDFBE}",
+      "FileFormat": 0,
+      "Name": "null_polygon"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 55,
+     "p": {
+      "DatasetGUID": "{76565229-4703-0332-249A-DB82B0C7A3A4}",
+      "FileFormat": 0,
+      "Name": "empty_polygon"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 56,
+     "p": {
+      "DatasetGUID": "{D3040A7B-816A-0251-0DEB-C20806D1402B}",
+      "FileFormat": 0,
+      "Name": "empty_multipoint"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 57,
+     "p": {
+      "DatasetGUID": "{2BF7A108-4426-0107-31B4-719DC628ACAC}",
+      "FileFormat": 0,
+      "Name": "hole"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 58,
+     "p": {
+      "DatasetGUID": "{15235F5A-6E9A-089F-31DC-AF1EF3CF3280}",
+      "FileFormat": 0,
+      "Name": "several_polygons"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 59,
+     "p": {
+      "DatasetGUID": "{25C8D5DB-2789-0AAC-3235-EE77EC14836E}",
+      "FileFormat": 0,
+      "Name": "testnotnullable"
+     },
+     "wkt": null
+    }
+   ]
+  },
+  {
+   "name": "GDB_UserMetadata",
+   "feature_count": 23,
+   "fid_column": "ID",
+   "fields": [
+    {
+     "name": "DatabaseName",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Owner",
+     "type": "String",
+     "width": 32,
+     "nullable": true,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Name",
+     "type": "String",
+     "width": 160,
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "DatasetType",
+     "type": "Integer",
+     "nullable": false,
+     "uniqueConstraint": false
+    },
+    {
+     "name": "Xml",
+     "type": "String",
+     "nullable": false,
+     "uniqueConstraint": false
+    }
+   ],
+   "features": [
+    {
+     "fid": 2,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 2,
+      "Name": "gdb",
+      "Owner": "testopenfilegdb93",
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15272100\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 3,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 10,
+      "Name": "none",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15272200\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 4,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 10,
+      "Name": "big_layer",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15274000\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 5,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 10,
+      "Name": "no_field",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15274100\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 6,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "point",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15272300\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 7,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "multipoint",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15272400\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 8,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "linestring",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15272500\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 9,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "multilinestring",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15272600\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 10,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "polygon",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15272700\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 11,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "multipolygon",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15272700\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 12,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "point25D",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15272800\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 13,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "multipoint25D",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15272900\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 14,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "linestring25D",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15273000\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 15,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "multilinestring25D",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15273100\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 16,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "polygon25D",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15273200\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 17,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "multipolygon25D",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15273300\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 18,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "multipatch",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15273600\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 19,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "null_polygon",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15273800\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 20,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "empty_polygon",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15273900\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 21,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "empty_multipoint",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15273900\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 22,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "hole",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15274000\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 23,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "several_polygons",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15274100\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    },
+    {
+     "fid": 24,
+     "p": {
+      "DatabaseName": null,
+      "DatasetType": 5,
+      "Name": "testnotnullable",
+      "Owner": null,
+      "Xml": "\u003c?xml version=\"1.0\"?\u003e\r\n\u003cmetadata xml:lang=\"en\"\u003e\u003cEsri\u003e\u003cCreaDate\u003e20150406\u003c/CreaDate\u003e\u003cCreaTime\u003e15274200\u003c/CreaTime\u003e\u003cArcGISFormat\u003e1.0\u003c/ArcGISFormat\u003e\u003cSyncOnce\u003eTRUE\u003c/SyncOnce\u003e\u003c/Esri\u003e\u003c/metadata\u003e\r\n"
+     },
+     "wkt": null
+    }
+   ]
+  }
+ ],
+ "domains": {},
+ "relationships": {}
+}
