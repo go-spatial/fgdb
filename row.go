@@ -12,6 +12,7 @@ package fgdb
 import (
 	"fmt"
 	"math"
+	"sync"
 	"time"
 )
 
@@ -126,11 +127,15 @@ func (t *tableFile) readRowBlob(iRow int64) ([]byte, error) {
 	if off > uint64(t.fileSize) || int64(off)+4 > t.fileSize {
 		return nil, corruptf("row %d: offset beyond end of file", iRow+1)
 	}
-	var hb [4]byte
-	if _, err := t.f.ReadAt(hb[:], int64(off)); err != nil {
+	// The length and, for a row of ordinary size, the row itself come in
+	// one read.
+	hp := headPool.Get().(*[rowReadAhead]byte)
+	defer headPool.Put(hp)
+	head := hp[:min(int64(rowReadAhead), t.fileSize-int64(off))]
+	if _, err := t.f.ReadAt(head, int64(off)); err != nil {
 		return nil, fmt.Errorf("%w: %v", ErrCorrupt, err)
 	}
-	n := u32(hb[:])
+	n := u32(head)
 	if deleted {
 		n = uint32(-int32(n))
 	}
@@ -148,11 +153,19 @@ func (t *tableFile) readRowBlob(iRow int64) ([]byte, error) {
 		return nil, corruptf("invalid row length (%d) on feature %d", n, iRow+1)
 	}
 	buf := make([]byte, n)
-	if _, err := t.f.ReadAt(buf, int64(off)+4); err != nil {
-		return nil, fmt.Errorf("%w: %v", ErrCorrupt, err)
+	got := copy(buf, head[4:])
+	if got < len(buf) {
+		if _, err := t.f.ReadAt(buf[got:], int64(off)+4+int64(got)); err != nil {
+			return nil, fmt.Errorf("%w: %v", ErrCorrupt, err)
+		}
 	}
 	return buf, nil
 }
+
+// rowReadAhead is how much of a row is read with its length.
+const rowReadAhead = 1024
+
+var headPool = sync.Pool{New: func() any { return new([rowReadAhead]byte) }}
 
 // rowReader decodes fields of one blob sequentially.
 type rowReader struct {

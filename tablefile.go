@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"math"
 	"math/bits"
+	"sync"
 	"unicode/utf8"
 )
 
@@ -45,6 +46,11 @@ type tableFile struct {
 	base string // "a00000009"
 	f    file
 	fx   file // nil when the .gdbtablx is absent or not needed
+
+	// the whole .gdbtablx, read once on the first row lookup when it is
+	// small enough to hold (nil otherwise)
+	fxOnce sync.Once
+	fxData []byte
 
 	version             int // 3 or 4
 	validCount          int64
@@ -594,10 +600,33 @@ func (t *tableFile) rowOffset(iRow int64) (uint64, bool, error) {
 	if off+t.tablxOffsetSize > t.fx.Size() {
 		return 0, false, corruptf("row %d: .gdbtablx truncated", iRow+1)
 	}
+	t.fxOnce.Do(t.loadTablx)
+	if t.fxData != nil {
+		copy(b[:t.tablxOffsetSize], t.fxData[off:])
+		return le.Uint64(b[:]), false, nil
+	}
 	if _, err := t.fx.ReadAt(b[:t.tablxOffsetSize], off); err != nil {
 		return 0, false, fmt.Errorf("%w: %v", ErrCorrupt, err)
 	}
 	return le.Uint64(b[:]), false, nil
+}
+
+// maxTablxInMemory is the largest .gdbtablx held in memory: five or six
+// bytes a row, so some 40 million rows.
+const maxTablxInMemory = 256 << 20
+
+// loadTablx reads the .gdbtablx into memory, so that a row lookup costs no
+// read. A failure leaves fxData nil and lookups read the file as before.
+func (t *tableFile) loadTablx() {
+	n := t.fx.Size()
+	if n <= 0 || n > maxTablxInMemory {
+		return
+	}
+	buf := make([]byte, n)
+	if _, err := t.fx.ReadAt(buf, 0); err != nil {
+		return
+	}
+	t.fxData = buf
 }
 
 // nextBlockRow skips rows in absent 1024 blocks: it returns the first row

@@ -378,6 +378,26 @@ func (t *Table) HasSpatialIndex() bool {
 // envelope test: a polygon whose bounding box meets env matches even if
 // the polygon itself does not.
 func (t *Table) Query(env Envelope) iter.Seq2[*Row, error] {
+	return t.query(env, nil)
+}
+
+// QueryFields is Query for a reader that needs only some fields: the rows
+// it yields have the geometry and the fields listed (indexes into Fields),
+// and nil for every other value. On a wide table this is much the cheaper.
+func (t *Table) QueryFields(env Envelope, fields []int) iter.Seq2[*Row, error] {
+	want := make([]bool, len(t.Fields))
+	for _, i := range fields {
+		if i >= 0 && i < len(want) {
+			want[i] = true
+		}
+	}
+	if t.GeomField >= 0 {
+		want[t.GeomField] = true
+	}
+	return t.query(env, want)
+}
+
+func (t *Table) query(env Envelope, want []bool) iter.Seq2[*Row, error] {
 	return func(yield func(*Row, error) bool) {
 		if t.GeomField < 0 {
 			yield(nil, errors.New("fgdb: table has no geometry column"))
@@ -400,7 +420,7 @@ func (t *Table) Query(env Envelope) iter.Seq2[*Row, error] {
 			if !ok {
 				return true
 			}
-			row, err := t.decodeRow(fid, blob)
+			row, err := t.decodeRowFields(fid, blob, want)
 			if err != nil {
 				yield(nil, err)
 				return false

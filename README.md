@@ -45,6 +45,8 @@ for row, err := range t.Rows() {
 
 // Rows whose bounding box meets a box (through the .spx when usable).
 for row, err := range t.Query(fgdb.Envelope{MinX: 0, MinY: 0, MaxX: 10, MaxY: 10}) { ... }
+// The same, decoding only the geometry and the fields listed (cheaper on a wide table).
+for row, err := range t.QueryFields(env, []int{t.FieldIndex("ASSETGROUP")}) { ... }
 
 // Attribute filter (through an .atx index when there is one).
 for row, err := range t.Find("STATUS", fgdb.OpEQ, "OPEN") { ... }

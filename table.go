@@ -176,10 +176,22 @@ func (t *Table) Row(fid int64) (*Row, error) {
 }
 
 func (t *Table) decodeRow(fid int64, blob []byte) (*Row, error) {
+	return t.decodeRowFields(fid, blob, nil)
+}
+
+// decodeRowFields decodes the fields marked in want (all of them when want
+// is nil); the others are passed over and left nil.
+func (t *Table) decodeRowFields(fid int64, blob []byte, want []bool) (*Row, error) {
 	row := &Row{FID: fid, Values: make([]any, len(t.Fields))}
 	rr := t.t.newRowReader(blob)
 	for i, f := range t.Fields {
 		if rr.isNull(f) {
+			continue
+		}
+		if want != nil && !want[i] {
+			if err := rr.skip(f); err != nil {
+				return nil, err
+			}
 			continue
 		}
 		if f.Type == FieldObjectID {
