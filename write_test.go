@@ -1,15 +1,18 @@
 package fgdb
 
 import (
+	"errors"
 	"fmt"
 	"math"
 	"math/rand"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
+	"testing/fstest"
 	"time"
 )
 
@@ -102,12 +105,12 @@ func buildSample(t *testing.T, path string, n sampleSize) map[string][]sampleRow
 			{Name: "req", Type: FieldInt32, NotNull: true, Default: 0},
 		},
 		Indexes: []IndexDef{{Name: "ix_str", Expression: "LOWER(str)"}, {Name: "ix_i32", Expression: "i32"},
-			{Name: "ix_gid", Expression: "GlobalID"}, {Name: "ix_guid", Expression: "guid"}, {Name: "ix_dt", Expression: "dt"}},
+			{Name: "ix_gid", Expression: "GlobalID"}, {Name: "ix_guid", Expression: "guid"}, {Name: "ix_dt", Expression: "dt"},
+			{Name: "ix_dto", Expression: "dto"}},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	loc := time.FixedZone("", -7*3600)
 	for i := 0; i < n.assets; i++ {
 		v := map[string]any{
 			"i16": int16(i%3 + 1), "i32": int32(i * 3), "i64": int64(i) << 40, "f32": float32(i) / 4,
@@ -115,7 +118,7 @@ func buildSample(t *testing.T, path string, n sampleSize) map[string][]sampleRow
 			"dt":   time.Date(2020, 1, 1+i, 12, 30, 15, 0, time.UTC),
 			"d":    time.Date(2021, 2, 1+i%27, 0, 0, 0, 0, time.UTC),
 			"tm":   time.Date(1899, 12, 30, i%24, 15, 0, 0, time.UTC),
-			"dto":  time.Date(2022, 3, 4, 5, 6, 7, 0, loc),
+			"dto":  time.Date(2022, 3, 4, i%24, 6, 7, 0, time.FixedZone("", (i%5-2)*3600)),
 			"guid": fmt.Sprintf("{%08X-0000-4000-8000-%012X}", i*7919%1000, i),
 			"bin":  []byte{byte(i), 1, 2}, "xml": "<a>" + fmt.Sprint(i) + "</a>",
 		}
@@ -483,7 +486,9 @@ func TestWriteIndexesMatchScan(t *testing.T) {
 	if used == 0 || checks == 0 {
 		t.Errorf("attribute indexes: %d lookups, %d through an index", checks, used)
 	}
-	checkWrittenSpatialIndexes(t, path)
+	if n := checkWrittenSpatialIndexes(t, path, true); n != 4 {
+		t.Errorf("%d feature classes checked, want 4", n)
+	}
 }
 
 // segBox reports whether segment a-b meets the box.
@@ -566,7 +571,7 @@ func geomMeetsBox(g *Geometry, e Envelope) bool {
 // query through it must return every row whose geometry meets the box,
 // and only rows whose envelope does (as GDAL writes them, the cells cover
 // the geometry, not its envelope).
-func checkWrittenSpatialIndexes(t *testing.T, path string) {
+func checkWrittenSpatialIndexes(t *testing.T, path string, requireIndex bool) int {
 	t.Helper()
 	db, err := Open(path)
 	if err != nil {
@@ -584,7 +589,9 @@ func checkWrittenSpatialIndexes(t *testing.T, path string) {
 			continue
 		}
 		if !tbl.HasSpatialIndex() {
-			t.Errorf("%s: no usable spatial index", ti.Name)
+			if requireIndex {
+				t.Errorf("%s: no usable spatial index", ti.Name)
+			}
 			continue
 		}
 		tables++
@@ -625,9 +632,7 @@ func checkWrittenSpatialIndexes(t *testing.T, path string) {
 			}
 		}
 	}
-	if tables != 4 {
-		t.Errorf("%d feature classes checked, want 4", tables)
-	}
+	return tables
 }
 
 // ogrCount runs ogrinfo and returns the feature count it reports, and
@@ -1156,4 +1161,209 @@ func dumpGeom(g *Geometry) string {
 	}
 	rec(g, 0)
 	return b.String()
+}
+
+// materialize writes a fixture (a .gdb directory or a zip) into dir and
+// returns the geodatabase directory in it.
+func materialize(t *testing.T, p, dir string) string {
+	t.Helper()
+	rel := strings.TrimPrefix(filepath.ToSlash(p), "testdata/")
+	var m fstest.MapFS
+	if strings.HasSuffix(p, ".zip") {
+		m = zipFS(t, rel)
+	} else {
+		m = dirFS(t, rel)
+	}
+	root := ""
+	for name, f := range m {
+		fp := filepath.Join(dir, filepath.FromSlash(name))
+		if err := os.MkdirAll(filepath.Dir(fp), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(fp, f.Data, 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if path.Base(name) == "a00000001.gdbtable" {
+			root = filepath.Dir(fp)
+		}
+	}
+	if root != "" && !strings.HasSuffix(root, ".gdb") {
+		// GDAL recognizes a geodatabase by its suffix.
+		if err := os.Rename(root, root+".gdb"); err != nil {
+			t.Fatal(err)
+		}
+		root += ".gdb"
+	}
+	return root
+}
+
+// TestWriteAppendsToFixtures opens every read fixture (most written by
+// ArcGIS) for update, appends copies of the first rows of each table, and
+// checks the result: row counts, values, and every attribute and spatial
+// index against scans, with GDAL reading it without error when installed.
+func TestWriteAppendsToFixtures(t *testing.T) {
+	var dbs, tables, appended, refused, spatial int
+	for _, p := range fixturePaths(t) {
+		if strings.HasPrefix(filepath.ToSlash(p), "testdata/writer/") {
+			continue
+		}
+		if db, err := Open(p); err != nil {
+			continue
+		} else {
+			db.Close()
+		}
+		gdb := materialize(t, p, filepath.Join(t.TempDir(), "f.gdb"))
+		if gdb == "" {
+			continue
+		}
+		ogrBefore := ogrErrors(gdb)
+		src, err := Open(gdb)
+		if err != nil {
+			t.Fatal(err)
+		}
+		w, err := OpenForUpdate(gdb)
+		if err != nil {
+			t.Logf("%s: not opened for update: %v", p, err)
+			src.Close()
+			continue
+		}
+		type added struct {
+			table  string
+			before int64
+			rows   []*Row
+			fids   []int64
+			src    *Table
+		}
+		var adds []added
+		for _, ti := range src.Tables() {
+			st, err := src.Table(ti.Name)
+			if err != nil {
+				continue
+			}
+			wt, err := w.Table(ti.Name)
+			if err != nil {
+				t.Logf("%s %s: not writable: %v", p, ti.Name, err)
+				refused++
+				continue
+			}
+			a := added{table: ti.Name, before: st.RowCount(), src: st}
+			for r, err := range st.Rows() {
+				if err != nil || r.GeomErr != nil || len(a.rows) == 3 {
+					break
+				}
+				vals := map[string]any{}
+				skip := false
+				for j, f := range st.Fields {
+					switch {
+					case j == st.OIDField, f.Type == FieldGlobalID, j == st.AreaField, j == st.LengthField:
+					case f.Type == FieldRaster:
+						skip = true
+					default:
+						vals[f.Name] = r.Values[j]
+					}
+				}
+				if skip {
+					break
+				}
+				fid, err := wt.Append(vals)
+				if errors.Is(err, ErrUnsupported) {
+					t.Logf("%s %s: %v", p, ti.Name, err) // multipatches
+					break
+				}
+				if err != nil {
+					t.Errorf("%s %s: append: %v", p, ti.Name, err)
+					break
+				}
+				a.rows = append(a.rows, r)
+				a.fids = append(a.fids, fid)
+			}
+			adds = append(adds, a)
+		}
+		if err := w.Close(); err != nil {
+			t.Fatalf("%s: close: %v", p, err)
+		}
+		dbs++
+		out, err := Open(gdb)
+		if err != nil {
+			t.Fatalf("%s: reopen: %v", p, err)
+		}
+		for _, a := range adds {
+			tables++
+			dt, err := out.Table(a.table)
+			if err != nil {
+				t.Errorf("%s %s: %v", p, a.table, err)
+				continue
+			}
+			if got, want := dt.RowCount(), a.before+int64(len(a.rows)); got != want {
+				t.Errorf("%s %s: %d rows, want %d", p, a.table, got, want)
+			}
+			for i, r := range a.rows {
+				appended++
+				got, err := dt.Row(a.fids[i])
+				if err != nil {
+					t.Errorf("%s %s %d: %v", p, a.table, a.fids[i], err)
+					continue
+				}
+				for j, f := range a.src.Fields {
+					if j == a.src.OIDField || j == a.src.AreaField || j == a.src.LengthField {
+						continue
+					}
+					have := got.Values[j]
+					if f.Type == FieldGlobalID {
+						if s, _ := have.(string); len(s) != 38 {
+							t.Errorf("%s %s %d: GlobalID %v", p, a.table, a.fids[i], have)
+						}
+						continue
+					}
+					if f.Type == FieldGeometry {
+						wg, _ := r.Values[j].(*Geometry)
+						hg, _ := have.(*Geometry)
+						if wg.IsEmpty() != hg.IsEmpty() {
+							t.Errorf("%s %s %d: geometry %v, want %v", p, a.table, a.fids[i], hg, wg)
+						} else if !wg.IsEmpty() {
+							we, _ := wg.Envelope()
+							he, _ := hg.Envelope()
+							tol := 2 / f.Geom.XYScale
+							if math.Abs(we.MinX-he.MinX) > tol || math.Abs(we.MaxY-he.MaxY) > tol {
+								t.Errorf("%s %s %d: envelope %v, want %v", p, a.table, a.fids[i], he, we)
+							}
+						}
+						continue
+					}
+					sameValue(t, f, r.Values[j], have)
+				}
+			}
+		}
+		out.Close()
+		src.Close()
+		checkAttributeIndexes(t, []string{gdb})
+		// That fixture's shapes store the envelope of their vertices, not
+		// of their arcs, so Query's envelope test drops rows the index finds.
+		if !strings.Contains(p, "curve_circle_by_center") {
+			spatial += checkWrittenSpatialIndexes(t, gdb, false)
+		}
+		if after := ogrErrors(gdb); after != ogrBefore {
+			t.Errorf("%s: ogrinfo errors before:\n%s\nafter:\n%s", p, ogrBefore, after)
+		}
+	}
+	t.Logf("%d geodatabases, %d tables, %d rows appended, %d tables refused, %d spatial indexes checked", dbs, tables, appended, refused, spatial)
+	if dbs < 20 || appended < 100 || spatial < 20 {
+		t.Errorf("too little covered")
+	}
+}
+
+// ogrErrors returns the ERROR lines of ogrinfo -al on a geodatabase, with
+// its path removed ("" without ogrinfo).
+func ogrErrors(gdb string) string {
+	if _, err := exec.LookPath("ogrinfo"); err != nil {
+		return ""
+	}
+	b, _ := exec.Command("ogrinfo", "-ro", "-al", "-q", gdb).CombinedOutput()
+	var out []string
+	for _, l := range strings.Split(string(b), "\n") {
+		if strings.Contains(l, "ERROR") {
+			out = append(out, strings.ReplaceAll(l, gdb, "GDB"))
+		}
+	}
+	return strings.Join(out, "\n")
 }

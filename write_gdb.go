@@ -1400,22 +1400,23 @@ func (w *Writer) Table(name string) (*WriteTable, error) {
 	}
 	// The area and length columns, from the XML definition.
 	db, err := Open(w.dir)
-	if err == nil {
-		if t, err := db.Table(name); err == nil {
-			for i, f := range t.Fields {
-				switch f.DefaultString {
-				case "FILEGEODATABASE_SHAPE_AREA":
-					tw.areaField = i
-				case "FILEGEODATABASE_SHAPE_LENGTH":
-					tw.lengthField = i
-				}
-				if i < len(tw.fields) {
-					tw.fields[i].Domain = f.Domain
-				}
-			}
-		}
-		db.Close()
+	if err != nil {
+		tw.close()
+		return nil, err
 	}
+	rt, err := db.Table(name)
+	if err != nil {
+		db.Close()
+		tw.close()
+		return nil, err
+	}
+	if len(rt.Fields) == len(tw.fields) {
+		tw.areaField, tw.lengthField = rt.AreaField, rt.LengthField
+		for i, f := range rt.Fields {
+			tw.fields[i].Domain = f.Domain
+		}
+	}
+	db.Close()
 	t := &WriteTable{w: w, tw: tw, name: name}
 	w.tables[strings.ToLower(name)] = t
 	return t, nil
@@ -1607,7 +1608,8 @@ func geomLength(g *Geometry) float64 {
 	case GeomLineString:
 		l := 0.0
 		for i := 0; i+1 < len(g.Points); i++ {
-			l += math.Hypot(g.Points[i+1].X-g.Points[i].X, g.Points[i+1].Y-g.Points[i].Y)
+			dx, dy := g.Points[i+1].X-g.Points[i].X, g.Points[i+1].Y-g.Points[i].Y
+			l += math.Sqrt(dx*dx + dy*dy) // as OGRSimpleCurve::get_Length
 		}
 		return l
 	case GeomCircularString:

@@ -256,7 +256,8 @@ func (a *attrIndex) add(w *tableWriter, oid int64, v []byte) {
 	case FieldGUID, FieldGlobalID:
 		key = []byte(formatGUID(v))
 	case FieldDateTimeWithOffset:
-		key = append([]byte(nil), v[:8]...) // the local time, as a double
+		// ArcGIS indexes the UTC time: the stored local time less the offset.
+		key = appendF64(nil, f64(v)-float64(i16(v[8:]))/1440)
 	default:
 		key = append([]byte(nil), v...)
 	}
