@@ -430,6 +430,9 @@ func (t *Table) query(env Envelope, want []bool) iter.Seq2[*Row, error] {
 		if si, err := t.spatial(); err == nil {
 			if fids, ok, err := si.lookup(env, t.t.totalCount); err == nil && ok {
 				for _, fid := range fids {
+					if t.boxMisses(fid-1, &env) {
+						continue
+					}
 					blob, err := t.t.readRowBlob(fid - 1)
 					if err != nil {
 						yield(nil, err)
@@ -449,6 +452,9 @@ func (t *Table) query(env Envelope, want []bool) iter.Seq2[*Row, error] {
 			iRow = t.t.nextBlockRow(iRow)
 			if iRow >= t.t.totalCount {
 				return
+			}
+			if t.boxMisses(iRow, &env) {
+				continue
 			}
 			blob, err := t.t.readRowBlob(iRow)
 			if err != nil {
