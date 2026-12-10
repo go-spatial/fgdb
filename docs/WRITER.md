@@ -91,7 +91,7 @@ indexes only and deletes the others, so after GDAL appends to an asset
 package the GlobalID indexes are gone. Here every type an index can hold
 is rebuilt (GUID, GlobalID, Int64, Date, Time and DateTimeWithOffset
 too). An index on a type no index can hold (Binary, XML, Geometry other
-than the shape) is left as it was and reported by `Sync`.
+than the shape) is left as it was.
 
 ### The system catalog and its tables
 
@@ -154,40 +154,47 @@ err = w.AddDomain(&fgdb.Domain{Name: "Status", Type: fgdb.DomainCoded,
 	FieldType: "esriFieldTypeSmallInteger",
 	Coded: []fgdb.CodedValue{{Code: "1", Name: "Open"}, {Code: "2", Name: "Closed"}}})
 
-t, err := w.CreateTable(fgdb.TableDef{
+t, err := w.CreateTable(&fgdb.TableDef{
 	Name:           "poles",
-	FeatureDataset: "network",          // optional, created on first use
+	FeatureDataset: "network", // optional, created on first use
 	GeometryType:   fgdb.GeomPoint, HasZ: true, HasM: true,
-	SpatialRef:     &fgdb.SpatialRef{WKT: wkt, WKID: 2227},  // grid defaults as GDAL
+	SpatialRef:     &fgdb.SpatialRef{WKT: esriWKT, WKID: 2227}, // grid defaults as GDAL's
 	Fields: []fgdb.FieldDef{
 		{Name: "GLOBALID", Type: fgdb.FieldGlobalID},
-		{Name: "STATUS", Type: fgdb.FieldInt16, Domain: "Status", Default: int16(1)},
-		{Name: "NAME", Type: fgdb.FieldString, Width: 64, Nullable: true},
+		{Name: "KIND", Type: fgdb.FieldInt32, NotNull: true, Default: 1},
+		{Name: "STATUS", Type: fgdb.FieldInt16, Domain: "Status", Default: 1},
+		{Name: "NAME", Type: fgdb.FieldString, Width: 64},
 	},
-	SubtypeField: "KIND", Subtypes: []fgdb.Subtype{...},
-	Indexes: []fgdb.IndexDef{{Name: "IX_NAME", Expression: "NAME"}},
+	SubtypeField: "KIND", DefaultSubtype: 1, Subtypes: []fgdb.Subtype{...},
+	Indexes: []fgdb.IndexDef{{Name: "IX_NAME", Expression: "LOWER(NAME)"}},
 })
 
-// Values are given as the reader returns them: one entry per column, in
-// column order (the ObjectID entry is ignored, the shape is a *Geometry).
-fid, err := t.Append(values)
-fid, err = t.AppendMap(map[string]any{"STATUS": int16(2), "SHAPE": g})
-err = t.Update(fid, values)
+// Values by column name; the shape is a *Geometry, nil is NULL, a column
+// left out takes its default, a GlobalID left out gets a new UUID.
+fid, err := t.Append(map[string]any{"STATUS": 2, "SHAPE": g})
+err = t.Insert(1000, values) // a given, free ObjectID
+err = t.Update(fid, map[string]any{"NAME": "P-17"}) // other columns kept
 err = t.Delete(fid)
 
-err = w.Close() // syncs every table: headers, extent, indexes, free list
+err = w.Close() // syncs every table: header, extent, .gdbtablx, indexes
 
 // An existing geodatabase, ArcGIS's or ours.
 w, err = fgdb.OpenForUpdate("package.gdb")
-t, err = w.Table("ElectricDevice")    // rows appended keep every index valid
+t, err = w.Table("ElectricDevice")
 ```
 
-`Writer.Table` returns a `*WriteTable` that also reads (`Row`, `Rows`,
-`Query`, `Find`) through the reader once synced; `Writer.Sync` writes
-everything out without closing. A table opened from an existing
-geodatabase keeps its schema, XML definition and field descriptions as
-they are: appending changes rows, counts, extent, grid size (when the
-table had none yet), indexes and the free list only.
+The ObjectID column (OBJECTID unless `OIDName` says otherwise) comes first
+and the geometry column (SHAPE unless `ShapeName`) second, as ArcGIS orders
+them (GDAL puts the geometry first). `ShapeAreaLength` adds Shape_Length,
+and Shape_Area for polygons, computed from each row's geometry.
+`Domain` and `Subtype` are the reader's types. Read the result with `Open`
+after `Sync` or `Close`.
+
+A table opened from an existing geodatabase keeps its schema, XML
+definition and field descriptions as they are: writing changes rows,
+counts, extent, grid size (when the table had none yet), indexes and the
+free list only. System tables (GDB_*) cannot be opened with `Table`;
+`AddDomain` and `CreateTable` write to them.
 
 The writer is not safe for concurrent use. A geodatabase must not be
 opened for update by two writers, nor written while ArcGIS has it open.
@@ -211,18 +218,52 @@ opened for update by two writers, nor written while ArcGIS has it open.
 
 ## Tests
 
-- Golden and round trip: every fixture table of `testdata/` is read,
-  written to a new geodatabase and read back identical (values and
-  geometries), and the same geodatabase is read by GDAL (`ogrinfo`) when
-  it is installed.
-- A geodatabase with tables and feature classes of every geometry kind,
-  with Z and M, every field type, coded and range domains and subtypes,
-  compared with the same data written by `ogr2ogr -f OpenFileGDB`.
-- Indexes: lookups through `.atx` and `.spx` by our reader and by GDAL
-  (`ogrinfo -where`, `-spat`) find every row written.
-- Appending to an existing geodatabase (an asset package copy) keeps
-  every index valid.
-- The row encoder is fuzzed: values that encode must decode to the same.
+`go test ./...` (`write_test.go`):
+
+- `TestWriteRoundTrip`: a geodatabase with a table of every field type
+  (defaults, NULLs, deletes, an update in place and one that moves the row,
+  a row reusing freed space), point, multipoint, polyline (with arcs) and
+  polygon (holes, multipolygons, curve polygons, rings in the wrong
+  orientation) feature classes with Z and M, a feature dataset, coded and
+  range domains (integer, string, double, date) and subtypes, read back by
+  the reader value by value.
+- `TestWriteCopiesFixtures`: every table of the read fixtures (179
+  tables, 31,939 rows, from GDAL's test suite, ArcGIS and GDAL written) is
+  copied through the writer with its schema, grid and ObjectIDs and read
+  back: every value equal, 30,384 of 30,398 geometries identical in WKB.
+  The 14 others hold Bezier curves or elliptic arcs (which the reader
+  strokes and the writer then snaps to the grid), full circles (written
+  back as two arcs), or rings stored in an unusual winding order (written
+  back in the standard one); their extents agree within the grid.
+- `TestWriteIndexesMatchScan`: every attribute index lookup (all operators,
+  every indexed type: Int16, Int32, Int64, Double, String with and without
+  LOWER, DateTime, GUID, GlobalID) agrees with a scan, and spatial queries
+  through every `.spx` find every row whose geometry meets the box.
+- `TestWriteGDAL` (when `ogrinfo` is installed): GDAL lists every row
+  without error or warning, uses our attribute indexes for `-where` and
+  gives the same counts for `-where` and `-spat` with and without the
+  indexes.
+- `TestWriteGolden`: a smaller sample written with reproducible UUIDs is
+  byte for byte `testdata/writer/sample.gdb`, and `TestGolden` compares
+  the reader with what GDAL reported for that fixture
+  (`testdata/golden/writer__sample.gdb.json`).
+- `FuzzEncodeRow`: fuzzed values of every type, and point and line
+  geometries with Z and M, encode and decode to the same.
+
+Checked by hand against GDAL 3.13.3: `ogr2ogr -f OpenFileGDB` of our
+sample (with `TARGET_ARCGIS_VERSION=ARCGIS_PRO_3_2_OR_LATER` and
+`CREATE_SHAPE_AREA_AND_LENGTH_FIELDS=YES`) and our sample give the same
+`ogrinfo -al` output except for GlobalIDs (new ones), extents and
+Shape_Length (computed from the quantized geometry GDAL reads back), our
+layer alias, and an Int16 default GDAL drops. `ogrinfo -json -so` reads
+the domains.
+
+Like GDAL's, the spatial index covers the cells a geometry touches, not
+its bounding box: the reader's `Query`, which promises a bounding box
+test, misses a multipoint or multipolygon whose box meets the query box
+in a gap between its parts when it goes through such an index. That holds
+for any GDAL written geodatabase and is a reader question;
+`TestSpatialRandomBoxes` leaves the writer's fixture out for it.
 
 ## Acceptance in ArcGIS (Windows)
 

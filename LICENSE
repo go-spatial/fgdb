@@ -1,8 +1,8 @@
 MIT License
 
-This package is a Go port of the read side of the OpenFileGDB driver of
-GDAL/OGR (https://gdal.org), together with the parts of OGR core it relies
-on. The original C++ code carries the following copyright notices:
+This package is a Go port of the OpenFileGDB driver of GDAL/OGR
+(https://gdal.org), read and write sides, together with the parts of OGR
+core it relies on. The original C++ code carries the following copyright notices:
 
   ogr/ogrsf_frmts/openfilegdb/filegdbtable.cpp, filegdbtable.h,
   filegdbtable_priv.h, filegdbindex.cpp, ogropenfilegdblayer.cpp,
@@ -14,6 +14,17 @@ on. The original C++ code carries the following copyright notices:
   filegdb_gdbtoogrfieldtype.h, filegdb_coordprec_read.h:
     Author: Even Rouault
     Copyright (c) 2021, Even Rouault <even dot rouault at spatialys.com>
+
+  ogr/ogrsf_frmts/openfilegdb/filegdbtable_write.cpp,
+  filegdbtable_write_fields.cpp, filegdbtable_freelist.cpp,
+  filegdbindex_write.cpp, ogropenfilegdblayer_write.cpp,
+  ogropenfilegdbdatasource_write.cpp:
+    Author: Even Rouault
+    Copyright (c) 2022, Even Rouault <even dot rouault at spatialys.com>
+
+  ogr/ogrsf_frmts/openfilegdb/filegdb_coordprec_write.h:
+    Author: Even Rouault
+    Copyright (c) 2024, Even Rouault <even dot rouault at spatialys.com>
 
   ogr/ogrsf_frmts/openfilegdb/filegdb_relationship.h:
     Author: Nyall Dawson

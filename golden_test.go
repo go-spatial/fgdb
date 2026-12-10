@@ -366,6 +366,19 @@ func compareLayer(t reporter, tbl *Table, gl *goldenLayer, st *goldenStats) {
 }
 
 // ogrDateTime formats a time as OGRFeature::GetFieldAsString does.
+// ogrTimeCarry undoes OGR's printing of a Time value just under a minute
+// ("12:14:60", from truncating 59.99999 seconds) as the next minute.
+func ogrTimeCarry(s string, f *Field) string {
+	if f.Type != FieldTime || !strings.HasSuffix(s, ":60") {
+		return s
+	}
+	t, err := time.Parse("15:04", s[:len(s)-3])
+	if err != nil {
+		return s
+	}
+	return t.Add(time.Minute).Format("15:04:05")
+}
+
 func ogrDateTime(v time.Time, f *Field, tbl *Table) string {
 	sec := float64(v.Second()) + float64(v.Nanosecond())/1e9
 	var s string
@@ -465,7 +478,7 @@ func compareValue(tbl *Table, f *Field, v any, raw json.RawMessage, present, rea
 		}
 	case time.Time:
 		var want string
-		if err := json.Unmarshal(raw, &want); err != nil || ogrDateTime(x, f, tbl) != want {
+		if err := json.Unmarshal(raw, &want); err != nil || ogrDateTime(x, f, tbl) != ogrTimeCarry(want, f) {
 			return fmt.Sprintf("%q, want %s", ogrDateTime(x, f, tbl), raw)
 		}
 	default:
@@ -480,8 +493,8 @@ func compareDomains(t reporter, db *DB, g *goldenFile) {
 			Description string                     `json:"description"`
 			Type        string                     `json:"type"`
 			CodedValues map[string]json.RawMessage `json:"codedValues"`
-			MinValue    json.Number                `json:"minValue"`
-			MaxValue    json.Number                `json:"maxValue"`
+			MinValue    json.RawMessage            `json:"minValue"`
+			MaxValue    json.RawMessage            `json:"maxValue"`
 		}
 		if err := json.Unmarshal(raw, &w); err != nil {
 			t.Fatalf("%v", err)
@@ -529,7 +542,14 @@ func compareDomains(t reporter, db *DB, g *goldenFile) {
 				}
 			}
 		case "range":
-			same := func(v any, n json.Number) bool {
+			same := func(v any, raw json.RawMessage) bool {
+				var s string
+				if json.Unmarshal(raw, &s) == nil {
+					// Dates, as OGR prints them.
+					tv, ok := v.(time.Time)
+					return ok && tv.UTC().Format("2006-01-02T15:04:05") == s
+				}
+				n := json.Number(raw)
 				if fmt.Sprint(v) == n.String() {
 					return true
 				}

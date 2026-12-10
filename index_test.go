@@ -64,8 +64,18 @@ func fids(t testing.TB, seq func(func(*Row, error) bool)) []int64 {
 // TestAttributeIndexMatchesScan checks, for every indexed field of every
 // fixture, that index lookups agree with a scan of the stored values.
 func TestAttributeIndexMatchesScan(t *testing.T) {
-	var used, unusable, checks int
-	for _, p := range fixturePaths(t) {
+	checks, used, unusable := checkAttributeIndexes(t, fixturePaths(t))
+	t.Logf("%d lookups: %d answered by an index, %d not usable (checked by scan)", checks, used, unusable)
+	if used == 0 {
+		t.Error("no index lookup was answered by an index")
+	}
+}
+
+// checkAttributeIndexes compares lookups through every attribute index of
+// the geodatabases with scans.
+func checkAttributeIndexes(t *testing.T, paths []string) (checks, used, unusable int) {
+	t.Helper()
+	for _, p := range paths {
 		db, err := Open(p)
 		if err != nil {
 			continue // fixtures that do not open are covered elsewhere
@@ -154,18 +164,35 @@ func TestAttributeIndexMatchesScan(t *testing.T) {
 		}
 		db.Close()
 	}
-	t.Logf("%d lookups: %d answered by an index, %d not usable (checked by scan)", checks, used, unusable)
-	if used == 0 {
-		t.Error("no index lookup was answered by an index")
-	}
+	return checks, used, unusable
 }
 
 // TestSpatialRandomBoxes compares indexed spatial queries with a full scan
 // over random boxes, for every table with a usable .spx.
 func TestSpatialRandomBoxes(t *testing.T) {
-	rng := rand.New(rand.NewSource(1))
-	var tables, boxes, rowsMatched int
+	// The writer's fixture is left out: like GDAL, the writer indexes the
+	// cells a geometry covers, not those of its bounding box, so a box
+	// over a gap of a multipoint finds nothing through the index. It is
+	// checked by TestWriteIndexesMatchScan against the geometries.
+	var paths []string
 	for _, p := range fixturePaths(t) {
+		if !strings.HasPrefix(filepath.ToSlash(p), "testdata/writer/") {
+			paths = append(paths, p)
+		}
+	}
+	tables, boxes, rowsMatched := checkSpatialIndexes(t, paths)
+	t.Logf("%d tables with a spatial index, %d boxes, %d rows matched", tables, boxes, rowsMatched)
+	if tables == 0 {
+		t.Error("no table with a usable spatial index")
+	}
+}
+
+// checkSpatialIndexes compares spatial queries through the .spx of every
+// feature class of the geodatabases with scans.
+func checkSpatialIndexes(t *testing.T, paths []string) (tables, boxes, rowsMatched int) {
+	t.Helper()
+	rng := rand.New(rand.NewSource(1))
+	for _, p := range paths {
 		db, err := Open(p)
 		if err != nil {
 			continue
@@ -232,10 +259,7 @@ func TestSpatialRandomBoxes(t *testing.T) {
 		}
 		db.Close()
 	}
-	t.Logf("%d tables with a spatial index, %d boxes, %d rows matched", tables, boxes, rowsMatched)
-	if tables == 0 {
-		t.Error("no table with a usable spatial index")
-	}
+	return tables, boxes, rowsMatched
 }
 
 func TestProjYClamp(t *testing.T) {

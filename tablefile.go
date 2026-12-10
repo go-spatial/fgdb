@@ -76,7 +76,11 @@ type tableFile struct {
 	reliableOID     bool
 
 	guessedOffsets []uint64 // when there is no .gdbtablx
-	fileSize       int64
+
+	// where the extent and the grid sizes of the geometry column start,
+	// counted from offsetFieldDesc (for the writer)
+	bboxSubOffset, gridSubOffset uint32
+	fileSize                     int64
 }
 
 const deletedMark = uint64(1) << 63
@@ -383,6 +387,9 @@ func (t *tableFile) parseFields(b []byte, nFields int) error {
 				if rem() < 32 {
 					return corruptf("field %s: truncated extent", name)
 				}
+				// Offsets from the start of the field description
+				// section, for the writer (m_nGeomFieldBBoxSubOffset).
+				t.bboxSubOffset = uint32(p) + 14
 				gi.XMin = readF()
 				gi.YMin = readF()
 				gi.XMax = readF()
@@ -413,6 +420,7 @@ func (t *tableFile) parseFields(b []byte, nFields int) error {
 				if rem() < int(n)*8 {
 					return corruptf("field %s: truncated", name)
 				}
+				t.gridSubOffset = uint32(p) + 14
 				for j := uint32(0); j < n; j++ {
 					gi.GridResolution = append(gi.GridResolution, readF())
 				}

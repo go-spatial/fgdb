@@ -1,7 +1,7 @@
 # fgdb
 
-A pure Go reader for Esri File Geodatabases (`.gdb`), ported from the read
-side of GDAL's OpenFileGDB driver. Standard library only, no cgo.
+A pure Go reader and writer for Esri File Geodatabases (`.gdb`), ported
+from GDAL's OpenFileGDB driver. Standard library only, no cgo.
 
 ## What it reads
 
@@ -68,9 +68,22 @@ order (`Domain.Coded`), each read exactly as written: a code may hold
 alike. (GDAL's `ogrinfo -json` up to 3.13 faults on a domain with the
 code `1` followed by `1/0`.)
 
+## Writing
+
+`Create` makes a new geodatabase; `OpenForUpdate` opens an existing one.
+`AddDomain` adds coded value and range domains, `CreateTable` tables and
+feature classes (point, multipoint, polyline, polygon, with Z and M, in a
+feature dataset or not, with subtypes, GlobalIDs, attribute indexes and
+the Shape_Length and Shape_Area columns), and `WriteTable` appends,
+inserts, updates and deletes rows. `Close` (or `Sync`) writes the row
+offsets and rebuilds the indexes. See `docs/WRITER.md` for the design,
+what is written and how it was checked against GDAL.
+
 ## Not supported
 
-- Writing, editing, transactions and the free list.
+- Writing rasters, multipatches, relationship classes, version 4 tables
+  (64 bit ObjectIDs), the Compressed Data Format, and schema changes to
+  existing tables; transactions.
 - Tables in the Compressed Data Format (`.cdf`): opening one is an error.
 - Rasters (raster fields are returned as references only).
 - SQL, and LIKE patterns in attribute filters (`Find` handles equality,
@@ -89,14 +102,19 @@ GDAL (`go generate`, which needs `ogrinfo` and `ogr2ogr`; the tests do
 not). `TestLocalSamples` compares other geodatabases with GDAL live when
 `FGDB_LOCAL_SAMPLES` lists them. `TestCodedDomainCodesFromGDAL` reads
 back domains GDAL writes, when `sqlite3` and `ogr2ogr` are on the path,
-and is skipped otherwise. `go test -bench .` measures scans and
-queries. See `testdata/README.md`.
+and is skipped otherwise. The writer's tests (`write_test.go`) round
+trip a sample and every fixture table through the writer, check every
+index against scans, and, when `ogrinfo` is installed, read the result
+with GDAL; `docs/WRITER.md` lists them. `go test -bench .` measures scans
+and queries. See `testdata/README.md`.
 
 ## Attribution
 
 This is a port of the OpenFileGDB driver of GDAL
 (<https://gdal.org>), written by Even Rouault, Copyright (c) 2014, Even
 Rouault <even dot rouault at spatialys.com>, with parts by other GDAL
-contributors, and of its tests. GDAL is distributed under the MIT
+contributors, and of its tests. The writer is a port of the driver's
+write support, written by Even Rouault, Copyright (c) 2022 and 2024, Even
+Rouault. GDAL is distributed under the MIT
 licence; `LICENSE` holds its text and the copyright notices of the
 ported files. Each ported file names the GDAL file it comes from.

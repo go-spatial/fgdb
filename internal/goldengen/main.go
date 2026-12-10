@@ -8,6 +8,9 @@
 // Usage (from the module root, through go generate):
 //
 //	go run ./internal/goldengen -testdata testdata
+//
+// -fixture limits the run to one fixture (a path under testdata, such as
+// writer/sample.gdb).
 package main
 
 import (
@@ -22,6 +25,7 @@ import (
 
 func main() {
 	testdata := flag.String("testdata", "testdata", "testdata directory")
+	only := flag.String("fixture", "", "only this fixture (path under testdata)")
 	flag.Parse()
 	version, err := gdalref.Version()
 	if err != nil {
@@ -36,6 +40,9 @@ func main() {
 		fail("%v", err)
 	}
 	for _, fx := range fixtures {
+		if *only != "" && fx != *only {
+			continue
+		}
 		g, err := gdalref.Build(filepath.Join(*testdata, filepath.FromSlash(fx)), fx, version)
 		if err != nil {
 			fail("%s: %v", fx, err)

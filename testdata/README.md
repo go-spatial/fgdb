@@ -33,6 +33,12 @@ licence (see `LICENSE.TXT` of the GDAL source tree, "GDAL/OGR General"):
 Zip fixtures are read in the tests through `archive/zip` (by `Open`, or
 unpacked into a `testing/fstest.MapFS` when a test alters files).
 
+`writer/sample.gdb` is written by this package (`TestWriteGolden` in
+`write_test.go`, with reproducible UUIDs) from synthetic data; the test
+checks the writer still writes it byte for byte. Rewrite it with
+`FGDB_WRITER_UPDATE_GOLDEN=1 go test -run TestWriteGolden`, then its golden
+file with `go run ./internal/goldengen -fixture writer/sample.gdb`.
+
 ## Golden files
 
 `golden/` holds what GDAL reports for every fixture: tables, fields,
