@@ -261,6 +261,10 @@ func (t *tableFile) parseFields(b []byte, nFields int) error {
 				defLen = int(b[p+2])
 				p += 3
 			}
+			// The default is present whatever the flags. GDAL up to 3.13
+			// read it only for editable fields and so failed on Utility
+			// Network feature classes, whose system fields are not
+			// editable yet carry defaults (TestParseFieldsDefaultOnNonEditableField).
 			if defLen > 0 {
 				if rem() < defLen {
 					return corruptf("field %s: truncated default value", name)

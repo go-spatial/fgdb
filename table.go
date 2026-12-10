@@ -90,6 +90,7 @@ type Table struct {
 	spxOnce sync.Once
 	spx     *spatialIndex
 	spxErr  error
+	boxes   []float32 // CacheBoxes: xmin, ymin, xmax, ymax per row, rounded outward
 	atxMu   sync.Mutex
 	atx     map[string]atxEntry
 }

@@ -62,6 +62,12 @@ the details. Values are typed: `int16`, `int32`, `int64`, `float32`,
 `time.Time`, and `nil` for NULL. A `*Table` may be used from several
 goroutines.
 
+A coded value domain's values are a list of code and name pairs in file
+order (`Domain.Coded`), each read exactly as written: a code may hold
+`/`, `.`, `[`, spaces or any other character, and two codes may look
+alike. (GDAL's `ogrinfo -json` up to 3.13 faults on a domain with the
+code `1` followed by `1/0`.)
+
 ## Not supported
 
 - Writing, editing, transactions and the free list.
@@ -81,7 +87,9 @@ goroutines.
 by name, plus a comparison of every fixture with golden files written by
 GDAL (`go generate`, which needs `ogrinfo` and `ogr2ogr`; the tests do
 not). `TestLocalSamples` compares other geodatabases with GDAL live when
-`FGDB_LOCAL_SAMPLES` lists them. `go test -bench .` measures scans and
+`FGDB_LOCAL_SAMPLES` lists them. `TestCodedDomainCodesFromGDAL` reads
+back domains GDAL writes, when `sqlite3` and `ogr2ogr` are on the path,
+and is skipped otherwise. `go test -bench .` measures scans and
 queries. See `testdata/README.md`.
 
 ## Attribution

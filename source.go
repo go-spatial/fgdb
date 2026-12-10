@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"os"
 	"path"
+	"path/filepath"
 	"strings"
 )
 
@@ -145,7 +146,8 @@ func openPath(p string) (*source, error) {
 			return newSource(zr, zr)
 		}
 		// A path to a .gdbtable inside a .gdb directory.
-		return newSource(os.DirFS(path.Dir(p)), nil)
+		// filepath, not path: a Windows path is written with backslashes, which path.Dir does not split.
+		return newSource(os.DirFS(filepath.Dir(p)), nil)
 	}
 	return newSource(os.DirFS(p), nil)
 }
