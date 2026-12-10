@@ -215,6 +215,7 @@ opened for update by two writers, nor written while ArcGIS has it open.
   fields), relationship classes, and transactions. GDAL has them; they
   can follow.
 - Repacking (compacting) a table.
+- Updating ArcGIS 9 geodatabases (an older system catalog).
 
 ## Tests
 
@@ -265,7 +266,107 @@ in a gap between its parts when it goes through such an index. That holds
 for any GDAL written geodatabase and is a reader question;
 `TestSpatialRandomBoxes` leaves the writer's fixture out for it.
 
+## Appending to an existing geodatabase
+
+`TestWriteAppendsToFixtures` opens every read fixture for update (33
+geodatabases, most written by ArcGIS), appends copies of rows to each of
+131 tables and checks row counts, values, every attribute and spatial
+index against scans, and that `ogrinfo -al` reports no new error. It
+refuses, as designed: ArcGIS 9 geodatabases, version 4 (64 bit ObjectID)
+tables and multipatch rows.
+
+On the empty electric Utility Network asset package (a copy; checked by
+hand, the package is not test data), the same synthetic rows were
+appended to two copies, one by the writer and one by `ogr2ogr -append`
+from CSV: 2,000 `ElectricDevice` points (Z and M, valid asset groups,
+given GlobalIDs), 1,000 `ElectricLine` lines, 3 `ServiceTerritory`
+polygons, 9 `C_SubnetworkControllers`, 1,500 `C_Associations` and 50
+`B_Rules` rows (onto the 25,081 there). Result:
+
+- Every file GDAL leaves is byte for byte the same in both copies:
+  tables, `.gdbtablx`, free lists, `.spx`, `.gdbindexes`, the system
+  tables.
+- GDAL deletes the seven GUID and GlobalID indexes of those tables
+  (`I628GLOBALID.atx`, `I600from_global_.atx`, `GDB_628_BANKGUID.atx`
+  and the others) and removes them from `.gdbindexes`, so ArcGIS has to
+  rebuild them. The writer rewrites them; the copy keeps exactly the
+  package's file list. GDAL uses them: `ogrinfo -where
+  "GLOBALID='{...}'"` says "Using index on field GLOBALID" and finds
+  the row (on GDAL's copy it reports an index error, then scans).
+- `ogrinfo -al` of every appended table is identical between the two
+  copies; `-spat` counts agree; our reader finds every row through every
+  GUID index and every box through every `.spx`.
+- The writer took 0.2 s, `ogr2ogr` 0.7 s for its six runs.
+
+## Moving elecpkg's and gaspkg's writes onto the library
+
+Not done: `un-migration-tools` is unchanged, and when to move is Jeff's
+call. What the move needs, from what the two tools run today:
+
+- `ogr2ogr -update -f OpenFileGDB out pkg <class> -where 1=0` (copy a
+  class's schema from the package; with `-a_srs EPSG:2227` and
+  `COLUMN_TYPES=GLOBALID=esriFieldTypeGUID` for the association
+  classes): needs a public way to make a `TableDef` from a read `Table`
+  (the tests' `copyDef` is most of it), with a field type override. Or,
+  simpler for these tools: start from a copy of the package and only
+  append, which the writer does now.
+- `ogr2ogr -append` from CSV (`B_Rules`, `C_Associations`,
+  `C_SubnetworkControllers`, the objects): `encoding/csv` and
+  `WriteTable.Append`, with empty strings as NULL and the types taken
+  from the target field (`intValue` already takes integral floats).
+- `ogr2ogr -append -dialect sqlite -sql ...` from the staging
+  GeoPackage (`-dim XYZM -nlt ...`): the rows come from the tool's own
+  SQLite or DuckDB session; geometry needs a WKB (or WKT) parser into
+  `*fgdb.Geometry`, which the library lacks (it writes WKB, it does not
+  read it). Forcing Z and M and the multi type is a small helper.
+- `ServiceTerritory` from WKT with `-segmentize`: the same parser and a
+  densify step.
+- `ogrinfo -update -dialect SQLite -sql "UPDATE ... SET combine = 'OR'"`:
+  `Find` and `WriteTable.Update`.
+- The reads (`ogrinfo -json -so`) already have a pure Go path
+  (`internal/gdbschema`, this package's reader).
+
+With those, `ogr2ogr` and `ogrinfo` leave the write path, and the GlobalID
+and association indexes stay valid in the delivered package.
+
 ## Acceptance in ArcGIS (Windows)
 
-See the checklist at the end of this note, filled in once steps 2 and 3
-hold.
+Not yet run. Two geodatabases to try, in
+`udc/scratch/fgdb-writer/arcgis/` (copy the folders to the Windows
+machine as they are):
+
+- `new-sample.gdb`: made from nothing by the writer: tables of every
+  field type (Pro 3.2 types included: Int64, Date, Time, DateTimeOffset),
+  point, multipoint, line (with arcs) and polygon (holes, multipart,
+  curves) feature classes with Z and M, a feature dataset, coded and
+  range domains, subtypes, attribute indexes.
+- `package-append.gdb`: a copy of the empty electric asset package with
+  the synthetic rows above appended by the writer. Holds no client data.
+
+Checklist, in ArcGIS Pro 3.2 or later:
+
+1. Add each geodatabase in Catalog: it opens without a message; every
+   table, feature class and the feature dataset are listed.
+2. Run Check Geodatabase (Data Management): no errors on either.
+3. Open each feature class and table: row counts as written (Attributes
+   pane, Open Attribute Table); values in every field type, NULLs where
+   written; Date, Time and DateTimeOffset values and their offsets.
+4. Draw the feature classes: arcs as curves, holes and multipart polygons
+   correct; Zoom To Layer uses a right extent.
+5. Domains and subtypes: Geodatabase Domains view lists both kinds;
+   field properties show the assigned domains and defaults; subtype
+   field, codes and per subtype defaults show in the Subtypes view.
+6. Select By Attributes on an indexed field (GlobalID, a GUID, a string
+   with LOWER, an integer, a date) and Select By Location on each
+   feature class: right results.
+7. Edit: add, change and delete a row in a table and a feature class,
+   save, close and reopen; then run Check Geodatabase again.
+8. `package-append.gdb`: Validate the asset package (or Apply Asset
+   Package into a new Utility Network file geodatabase) and check it
+   reads the appended devices, lines, associations and controllers.
+9. Compact and Recalculate Feature Class Extent on a copy: no errors.
+   Rebuild Indexes: no change in Select By Attributes results.
+
+What a failure would most likely point at: the XML definitions in
+`GDB_Items` (steps 1, 5), GlobalID and GUID index layout (6), the
+grid and `.spx` (4, 6), the free list after edits (7).
